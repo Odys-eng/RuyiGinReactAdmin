@@ -44,6 +44,11 @@
 - Playwright 桌面/窄屏验收全部通过，截图已人工确认材质、对比度和降级表现。
 - TypeScript、oxlint、Vitest 2/2、生产构建全部通过；准备提交本地 dev 分支，不推送。
 
+### Phase 7: ECharts 与前端拆包优化
+- **Status:** in_progress
+- 已确认实用型优化目标：主入口 gzip 尽量控制在 350 KB，ECharts 独立异步加载。
+- 已选择按需注册 ECharts Core、React.lazy 图表和 Vite 稳定拆包方案。
+
 ## Test Results
 | Test | Input | Expected | Actual | Status |
 |------|-------|----------|--------|--------|

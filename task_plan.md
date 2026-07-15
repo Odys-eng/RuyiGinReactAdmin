@@ -4,7 +4,7 @@
 完成 `frontend` React 管理首页与 Mock 接口，预留 `backend`，通过构建、测试和响应式视觉检查后在默认浏览器中打开真实页面。
 
 ## Current Phase
-Phase 6
+Phase 7
 
 ## Phases
 
@@ -46,6 +46,13 @@ Phase 6
 - [x] 完成桌面/窄屏视觉验收
 - [x] 提交 dev 分支优化版本，不推送
 - **Status:** complete
+
+### Phase 7: ECharts 与前端拆包优化
+- [x] 检查当前依赖图与产物体积
+- [x] 确认按需注册、异步图表和稳定拆包方案
+- [ ] 提交并确认设计文档
+- [ ] 实现与验证体积预算
+- **Status:** in_progress
 
 ## Key Questions
 1. Mock 请求能否保持未来 Gin 接口替换时页面层不变？
