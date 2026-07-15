@@ -4,7 +4,7 @@
 完成 `frontend` React 管理首页与 Mock 接口，预留 `backend`，通过构建、测试和响应式视觉检查后在默认浏览器中打开真实页面。
 
 ## Current Phase
-Phase 7
+Phase 8
 
 ## Phases
 
@@ -53,6 +53,13 @@ Phase 7
 - [x] 提交并确认设计文档
 - [x] 实现与验证体积预算
 - **Status:** complete
+
+### Phase 8: React Router 与菜单体系
+- [x] 确认路由范围与未实现模块行为
+- [x] 设计配置驱动菜单、布局路由和错误边界
+- [ ] 提交并确认设计文档
+- [ ] 实现路由、测试和双视口验收
+- **Status:** in_progress
 
 ## Key Questions
 1. Mock 请求能否保持未来 Gin 接口替换时页面层不变？

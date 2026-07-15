@@ -55,6 +55,11 @@
 - 首次同步 memory 时临时源相对路径解析失败，未产生目标变更；改用绝对路径重试。
 - 同步 amend 哈希的手写补丁行数不一致，memory 未变化；已按实际上下文修正补丁。
 
+### Phase 8: React Router 与菜单体系
+- **Status:** in_progress
+- 已选择五个菜单均建立真实路由，Dashboard 保持完整，其余模块使用统一页面壳和空状态。
+- 已确认配置驱动菜单、浏览器 History、懒加载、404 和路由错误状态设计。
+
 ## Test Results
 | Test | Input | Expected | Actual | Status |
 |------|-------|----------|--------|--------|
