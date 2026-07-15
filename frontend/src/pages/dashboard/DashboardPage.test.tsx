@@ -4,10 +4,12 @@ import { describe, expect, it, vi } from 'vitest'
 import { server } from '../../mocks/server'
 import DashboardPage from './DashboardPage'
 
-vi.mock('echarts-for-react', () => ({
-  default: ({ option }: { option: { series?: unknown[] } }) => (
-    <div data-testid="mock-chart">图表序列 {option.series?.length ?? 0}</div>
-  ),
+vi.mock('../../components/TrendChart', () => ({
+  default: () => <div data-testid="mock-chart">趋势图</div>,
+}))
+
+vi.mock('../../components/DistributionChart', () => ({
+  default: () => <div data-testid="mock-chart">分布图</div>,
 }))
 
 describe('DashboardPage', () => {
@@ -18,7 +20,7 @@ describe('DashboardPage', () => {
     expect(await screen.findByText('今日访问', {}, { timeout: 2500 })).toBeInTheDocument()
     expect(screen.getByText('12,846')).toBeInTheDocument()
     expect(screen.getByText('审核二季度运营数据')).toBeInTheDocument()
-    expect(screen.getAllByTestId('mock-chart')).toHaveLength(2)
+    expect(await screen.findAllByTestId('mock-chart')).toHaveLength(2)
   })
 
   it('接口失败时展示错误状态和重试入口', async () => {

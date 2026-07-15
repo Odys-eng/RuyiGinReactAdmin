@@ -2,13 +2,15 @@ import { ReloadOutlined } from '@ant-design/icons'
 import { Button, Result, Skeleton } from 'antd'
 import { useCallback, useEffect, useState } from 'react'
 import ActivityList from '../../components/ActivityList'
-import DistributionChart from '../../components/DistributionChart'
+import LazyChart from '../../components/LazyChart'
 import MetricCard from '../../components/MetricCard'
 import SectionPanel from '../../components/SectionPanel'
 import TodoList from '../../components/TodoList'
-import TrendChart from '../../components/TrendChart'
 import { getDashboardOverview } from '../../services/dashboard'
 import type { DashboardOverview } from '../../types/dashboard'
+
+const loadTrendChart = () => import('../../components/TrendChart')
+const loadDistributionChart = () => import('../../components/DistributionChart')
 
 function DashboardSkeleton() {
   return (
@@ -93,10 +95,18 @@ function DashboardPage() {
 
           <div className="chart-grid">
             <SectionPanel title="经营趋势" subtitle="访问量与订单数变化" extra={<span className="panel-period">近 7 日</span>}>
-              <TrendChart data={data.trend} />
+              <LazyChart
+                chartProps={{ data: data.trend }}
+                label="经营趋势图"
+                loader={loadTrendChart}
+              />
             </SectionPanel>
             <SectionPanel title="业务分布" subtitle="各业务板块贡献占比" extra={<span className="panel-period">本月</span>}>
-              <DistributionChart data={data.distribution} />
+              <LazyChart
+                chartProps={{ data: data.distribution }}
+                label="业务分布图"
+                loader={loadDistributionChart}
+              />
             </SectionPanel>
           </div>
 

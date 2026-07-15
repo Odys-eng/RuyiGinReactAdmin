@@ -636,6 +636,34 @@ button {
   min-height: 378px;
 }
 
+.chart-loading,
+.chart-error {
+  display: flex;
+  height: 286px;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-loading .ant-skeleton {
+  width: 100%;
+}
+
+.chart-error {
+  flex-direction: column;
+  gap: 8px;
+  color: #6b7b8b;
+  text-align: center;
+}
+
+.chart-error strong {
+  color: #344b60;
+  font-size: 14px;
+}
+
+.chart-error span {
+  font-size: 11px;
+}
+
 .state-panel {
   background: #ffffff;
   border: 1px solid #dfe7ee;

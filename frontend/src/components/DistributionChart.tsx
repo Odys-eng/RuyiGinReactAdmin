@@ -1,4 +1,5 @@
-import ReactECharts from 'echarts-for-react'
+import ReactEChartsCore from 'echarts-for-react/esm/core'
+import echarts from '../charts/echarts'
 import type { DistributionItem } from '../types/dashboard'
 
 function DistributionChart({ data }: { data: DistributionItem[] }) {
@@ -33,7 +34,14 @@ function DistributionChart({ data }: { data: DistributionItem[] }) {
     ],
   }
 
-  return <ReactECharts option={option} style={{ height: 286 }} opts={{ renderer: 'canvas' }} />
+  return (
+    <ReactEChartsCore
+      echarts={echarts}
+      option={option}
+      style={{ height: 286 }}
+      opts={{ renderer: 'canvas' }}
+    />
+  )
 }
 
 export default DistributionChart

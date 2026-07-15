@@ -45,9 +45,14 @@
 - TypeScript、oxlint、Vitest 2/2、生产构建全部通过；准备提交本地 dev 分支，不推送。
 
 ### Phase 7: ECharts 与前端拆包优化
-- **Status:** in_progress
+- **Status:** complete
 - 已确认实用型优化目标：主入口 gzip 尽量控制在 350 KB，ECharts 独立异步加载。
 - 已选择按需注册 ECharts Core、React.lazy 图表和 Vite 稳定拆包方案。
+- 首轮测试发现旧 mock 边界不适用于动态模块，已改为直接 mock 两个图表组件并修正按钮可访问名断言。
+- 目视检查发现旧截图等待时间早于懒加载图表动画结束，已调整为等待 canvas 和完整动画周期。
+- 业务入口 gzip 10.9 KB，首屏同步 JS gzip 181.5 KB，ECharts 异步块 gzip 184.7 KB。
+- TypeScript、oxlint、4 条测试、生产构建、体积预算和双视口验收均通过。
+- 首次同步 memory 时临时源相对路径解析失败，未产生目标变更；改用绝对路径重试。
 
 ## Test Results
 | Test | Input | Expected | Actual | Status |

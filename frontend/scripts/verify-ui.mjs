@@ -25,7 +25,8 @@ try {
 
     await page.goto(baseUrl, { waitUntil: 'networkidle' })
     await page.getByText('今日访问').waitFor()
-    await page.waitForTimeout(500)
+    await page.waitForFunction(() => document.querySelectorAll('canvas').length >= 2)
+    await page.waitForTimeout(900)
 
     const result = await page.evaluate((expectedSidebarWidth) => {
       const body = document.body

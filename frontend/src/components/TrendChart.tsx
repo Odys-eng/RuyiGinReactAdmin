@@ -1,4 +1,5 @@
-import ReactECharts from 'echarts-for-react'
+import ReactEChartsCore from 'echarts-for-react/esm/core'
+import echarts from '../charts/echarts'
 import type { TrendPoint } from '../types/dashboard'
 
 function TrendChart({ data }: { data: TrendPoint[] }) {
@@ -59,7 +60,14 @@ function TrendChart({ data }: { data: TrendPoint[] }) {
     ],
   }
 
-  return <ReactECharts option={option} style={{ height: 286 }} opts={{ renderer: 'canvas' }} />
+  return (
+    <ReactEChartsCore
+      echarts={echarts}
+      option={option}
+      style={{ height: 286 }}
+      opts={{ renderer: 'canvas' }}
+    />
+  )
 }
 
 export default TrendChart

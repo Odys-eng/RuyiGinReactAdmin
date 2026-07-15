@@ -48,3 +48,11 @@
 - 保留固定顶栏、固定侧栏、内容区独立滚动和现有信息架构，避免视觉改造破坏管理后台的扫描效率。
 - 新主题桌面截图确认：面板透明度足够高，图表文字和网格保持清晰；光场集中在欢迎区与面板背景，没有遮挡数据。
 - 新主题窄屏截图确认：玻璃与渐变保留，3D hover 位移关闭；76px 侧栏、单列指标与刷新操作无重叠。
+
+## Bundle Optimization Results
+- ECharts 6 改为 Core 按需注册，仅包含折线图、饼图、Grid、Tooltip、Legend、Graphic 与 CanvasRenderer。
+- 趋势图和业务分布图通过 React.lazy 异步加载，局部错误边界支持失败重试。
+- Vite 8 使用 Rolldown `codeSplitting.groups`，形成 React、Ant Design、ECharts 稳定缓存块。
+- 优化后业务入口 gzip 10.9 KB，首屏同步 JS gzip 181.5 KB，低于 350 KB 目标。
+- ECharts 异步缓存块 gzip 184.7 KB，不在首屏同步依赖链。
+- 构建后体积检查会验证 manifest、ECharts 异步边界及 400 KB 单块 gzip 硬预算。
