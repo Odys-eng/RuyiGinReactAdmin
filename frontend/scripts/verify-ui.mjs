@@ -68,6 +68,13 @@ try {
         },
         expectedSidebarWidth,
         cardsFit: cards.every((card) => card.scrollWidth <= card.clientWidth),
+        cardOverflow: cards
+          .filter((card) => card.scrollWidth > card.clientWidth)
+          .map((card) => ({
+            className: card.className,
+            scrollWidth: card.scrollWidth,
+            clientWidth: card.clientWidth,
+          })),
         canvasCount: canvases.length,
         canvasPixels,
       }

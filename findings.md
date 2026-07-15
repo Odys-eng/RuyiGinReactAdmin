@@ -37,3 +37,14 @@
 - 桌面 `1440x900`：顶栏 64px、侧栏 224px，主内容区高度 836px 且 `scrollHeight=1115`，两个图表 canvas 有效像素。
 - 窄屏 `390x844`：侧栏收窄为 76px，主内容区宽 314px、`scrollHeight=2367`，指标卡单列，无横向溢出。
 - 两个视口均无控制台错误，body 处于 hidden，只有主内容区滚动。
+
+## Modern UI Research
+- Bing RSS 搜索结果（2026-07-15）显示当前玻璃拟态实践的共同要素是半透明背景、`backdrop-filter` 模糊、细边框和层次景深；参考：
+  - https://freefrontend.com/css-glassmorphism/
+  - https://superdevresources.com/glassmorphism-ui-inspiration/
+  - https://www.nngroup.com/articles/glassmorphism/
+- 专家评审一致建议：不要把整页做成暗色霓虹或全透明；玻璃只用于顶栏、侧栏、指标卡和面板，背景负责提供光场和网格层次。
+- 动效边界：首屏错峰入场、卡片轻微悬停抬升、状态点呼吸和极慢环境光；窄屏、触屏与 `prefers-reduced-motion` 关闭位移/动画。
+- 保留固定顶栏、固定侧栏、内容区独立滚动和现有信息架构，避免视觉改造破坏管理后台的扫描效率。
+- 新主题桌面截图确认：面板透明度足够高，图表文字和网格保持清晰；光场集中在欢迎区与面板背景，没有遮挡数据。
+- 新主题窄屏截图确认：玻璃与渐变保留，3D hover 位移关闭；76px 侧栏、单列指标与刷新操作无重叠。

@@ -34,6 +34,16 @@
 - TypeScript、oxlint、Vitest 2/2、生产构建和 Playwright 双视口验收均通过。
 - 默认浏览器已打开 http://127.0.0.1:5173，开发服务器保持运行。
 
+### Phase 6: 现代视觉主题优化
+- **Status:** complete
+- 已创建本地 `dev` 分支，基于 `3a96af3` 稳定版本继续优化。
+- 已完成两位 UI 专家评审；已联网检索玻璃拟态最佳实践参考。
+- 动效材质层已新增 `frontend/src/styles/motion-theme.css`，待真实浏览器复验并提交。
+- 首次主题验收发现桌面面板存在内部宽度溢出，正在定位具体节点。
+- 已定位为指标卡右上光晕伪元素负偏移，已限制光晕在卡片边界内。
+- Playwright 桌面/窄屏验收全部通过，截图已人工确认材质、对比度和降级表现。
+- TypeScript、oxlint、Vitest 2/2、生产构建全部通过；准备提交本地 dev 分支，不推送。
+
 ## Test Results
 | Test | Input | Expected | Actual | Status |
 |------|-------|----------|--------|--------|
