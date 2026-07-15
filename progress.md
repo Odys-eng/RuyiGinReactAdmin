@@ -53,6 +53,7 @@
 - 业务入口 gzip 10.9 KB，首屏同步 JS gzip 181.5 KB，ECharts 异步块 gzip 184.7 KB。
 - TypeScript、oxlint、4 条测试、生产构建、体积预算和双视口验收均通过。
 - 首次同步 memory 时临时源相对路径解析失败，未产生目标变更；改用绝对路径重试。
+- 同步 amend 哈希的手写补丁行数不一致，memory 未变化；已按实际上下文修正补丁。
 
 ## Test Results
 | Test | Input | Expected | Actual | Status |
