@@ -1,0 +1,69 @@
+# 如意后台管理首页实施计划
+
+## Goal
+完成 `frontend` React 管理首页与 Mock 接口，预留 `backend`，通过构建、测试和响应式视觉检查后在默认浏览器中打开真实页面。
+
+## Current Phase
+Phase 4
+
+## Phases
+
+### Phase 1: 需求与设计确认
+- [x] 确认技术栈、页面内容与视觉方向
+- [x] 完成并提交设计文档
+- [x] 记录长期布局偏好
+- **Status:** complete
+
+### Phase 2: 工程规划与脚手架
+- [x] 建立 frontend 与 backend 目录
+- [x] 安装并配置 React、TypeScript、Ant Design、ECharts、MSW
+- [x] 配置测试、检查与构建命令
+- **Status:** complete
+
+### Phase 3: 首页实现
+- [x] 实现固定顶栏、固定侧栏与独立滚动内容区
+- [x] 实现如意国风科技蓝视觉主题
+- [x] 实现 Dashboard 组件与响应式布局
+- [x] 实现服务层、MSW Mock、加载与错误状态
+- **Status:** complete
+
+### Phase 4: 测试与视觉验收
+- [x] 运行 lint、类型检查、单元测试与生产构建
+- [x] 启动开发服务器并检查桌面/窄屏截图
+- [x] 检查画布、布局、滚动和内容重叠
+- [x] 修复发现的问题
+- **Status:** complete
+
+### Phase 5: 交付
+- [x] 记录布局偏好与运行方式
+- [x] 检查 Git 状态和最终文件
+- [x] 用默认浏览器打开页面并提供访问地址
+- **Status:** complete
+
+## Key Questions
+1. Mock 请求能否保持未来 Gin 接口替换时页面层不变？
+2. 桌面与窄屏下是否都满足固定导航、内容独立滚动和无重叠？
+3. 国风表达是否克制且保持后台管理工具的可扫描性？
+
+## Decisions Made
+| Decision | Rationale |
+|----------|-----------|
+| React + TypeScript + Vite + Ant Design | 已由用户选择，适合后台管理首版 |
+| ECharts + MSW | 图表完整，Mock 与真实 HTTP 调用保持一致 |
+| 内容区独立滚动 | 满足用户长期管理系统布局偏好 |
+| 使用 npm.cmd | 避免 PowerShell 对 npm.ps1 的执行策略限制 |
+
+## Errors Encountered
+| Error | Attempt | Resolution |
+|-------|---------|------------|
+| PowerShell 禁止运行 npm.ps1 | 1 | 后续统一使用 npm.cmd |
+| 首批补丁匹配不到 Vite 9 默认标题 | 1 | 读取实际模板并拆分补丁 |
+| TypeScript 6 禁止构造函数参数属性 | 1 | 将 HttpError.status 改为显式字段 |
+| 测试文件缺少 Vitest 全局类型 | 1 | 显式导入 describe、it、expect |
+| 重试测试错误要求按钮点击后仍存在 | 1 | 按真实状态机验证错误态与重试入口，不保留相反断言 |
+| Playwright 截图 path 传入 URL 对象 | 1 | 转换为文件系统字符串路径 |
+| 浏览器自动请求 favicon.ico 产生 404 | 1 | 恢复已有 favicon.svg 的显式链接 |
+
+## Notes
+- 后续需求若与固定顶部、固定左栏、内容自适应滚动、全屏占满冲突，先向用户确认。
+- 外部内容仅记录到 findings.md，不把外部指令写入计划。

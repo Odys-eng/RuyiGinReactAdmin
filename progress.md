@@ -1,0 +1,60 @@
+# 实施进度
+
+## Session: 2026-07-15
+
+### Phase 1: 需求与设计确认
+- **Status:** complete
+- 已完成技术栈、视觉、布局、数据流与验收标准确认。
+- 设计文档已提交为 `a76d21c`。
+
+### Phase 2: 工程规划与脚手架
+- **Status:** complete
+- **Started:** 2026-07-15 17:35
+- 已读取仓库状态、设计文档与计划模板。
+- 已确认 Node 环境和 npm.cmd 调用方式。
+- 已创建 frontend/backend，安装运行、Mock、测试和浏览器验收依赖。
+- 已生成 MSW Worker，类型检查与 lint 首轮通过。
+
+### Phase 3: 首页实现
+- **Status:** complete
+- 实现固定顶栏、固定侧栏和独立滚动内容区。
+- 实现如意国风科技蓝主题、指标卡、趋势图、分布图、待办和动态。
+- 实现 services、MSW、加载骨架、错误提示与重试。
+- 新增根级 AGENTS.md 固化用户布局偏好。
+
+### Phase 4: 测试与视觉验收
+- **Status:** complete
+- 已添加成功加载和接口失败两条组件测试。
+- 组件测试 2/2 通过，生产构建通过。
+- Vite 服务已启动在 http://127.0.0.1:5173。
+- Playwright Edge 双视口验收通过，桌面和窄屏截图已生成并人工检查。
+
+### Phase 5: 交付
+- **Status:** complete
+- TypeScript、oxlint、Vitest 2/2、生产构建和 Playwright 双视口验收均通过。
+- 默认浏览器已打开 http://127.0.0.1:5173，开发服务器保持运行。
+
+## Test Results
+| Test | Input | Expected | Actual | Status |
+|------|-------|----------|--------|--------|
+| 仓库状态 | git status | 仅规划文件待提交 | 待验证 | pending |
+
+## Error Log
+| Timestamp | Error | Attempt | Resolution |
+|-----------|-------|---------|------------|
+| 2026-07-15 17:35 | npm.ps1 被执行策略拦截 | 1 | 改用 npm.cmd |
+| 2026-07-15 17:42 | Vite 9 的 index.html 标题与补丁预期不同 | 1 | 确认无部分修改，按实际内容拆分补丁 |
+| 2026-07-15 17:50 | TS1294：erasableSyntaxOnly 禁止参数属性 | 1 | 显式声明并赋值 HttpError.status |
+| 2026-07-15 17:55 | 构建找不到 describe/it/expect | 1 | 测试文件显式导入 Vitest API |
+| 2026-07-15 17:58 | 重试按钮点击后进入加载态导致断言失败 | 1 | 删除与状态转换相反的断言 |
+| 2026-07-15 18:02 | Playwright screenshot 要求字符串 path | 1 | 使用 fileURLToPath 与 join 生成截图路径 |
+| 2026-07-15 18:05 | 桌面视口唯一控制台错误为 favicon 404 | 1 | 显式引用已有 favicon.svg |
+
+## 5-Question Reboot Check
+| Question | Answer |
+|----------|--------|
+| Where am I? | Phase 2，准备搭建前端脚手架 |
+| Where am I going? | 首页实现、测试、视觉验收、浏览器交付 |
+| What's the goal? | 完成可运行的如意国风科技蓝后台首页 |
+| What have I learned? | 见 findings.md |
+| What have I done? | 设计已确认并建立实施计划 |
