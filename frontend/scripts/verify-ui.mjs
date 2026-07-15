@@ -92,8 +92,51 @@ try {
       chartsRendered: result.canvasCount >= 2 && result.canvasPixels.every((count) => count > 20),
     }
 
+    await page.getByTitle('用户管理').click()
+    await page.getByRole('heading', { name: '用户管理' }).waitFor()
+    const userRouteChecks = {
+      path: new URL(page.url()).pathname === '/users',
+      title: (await page.title()) === '用户管理 - 如意管理',
+      menuActive: await page.getByTitle('用户管理').getAttribute('aria-current') === 'page',
+      emptyState: await page.getByText('暂无用户数据').isVisible(),
+    }
+
+    await page.goBack({ waitUntil: 'networkidle' })
+    await page.getByText('经营总览').waitFor()
+    const historyChecks = {
+      path: new URL(page.url()).pathname === '/dashboard',
+      menuActive: await page.getByTitle('首页').getAttribute('aria-current') === 'page',
+    }
+
+    await page.goto(`${baseUrl}/missing-route`, { waitUntil: 'networkidle' })
+    await page.getByText('访问的页面不存在或已被移除').waitFor()
+    const notFoundChecks = {
+      title: (await page.title()) === '页面不存在 - 如意管理',
+      returnAction: await page.getByRole('button', { name: '返回首页' }).isVisible(),
+    }
+    await page.getByRole('button', { name: '返回首页' }).click()
+    await page.getByText('经营总览').waitFor()
+    const returnHomeCheck = new URL(page.url()).pathname === '/dashboard'
+    await page.waitForFunction(() => document.querySelectorAll('canvas').length >= 2)
+    await page.waitForTimeout(900)
+
+    Object.assign(checks, {
+      userRoute: Object.values(userRouteChecks).every(Boolean),
+      browserHistory: Object.values(historyChecks).every(Boolean),
+      notFound: Object.values(notFoundChecks).every(Boolean) && returnHomeCheck,
+    })
+
     await page.screenshot({ path: join(outputDir, `dashboard-${viewport.name}.png`), fullPage: false })
-    console.log(JSON.stringify({ name: viewport.name, checks, result, errors }, null, 2))
+    console.log(JSON.stringify({
+      name: viewport.name,
+      checks,
+      result,
+      userRouteChecks,
+      historyChecks,
+      notFoundChecks,
+      returnHomeCheck,
+      errors,
+    }, null, 2))
 
     if (Object.values(checks).some((check) => !check)) {
       throw new Error(`${viewport.name} 视口验收失败`)

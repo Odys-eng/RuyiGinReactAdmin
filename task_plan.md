@@ -57,9 +57,9 @@ Phase 8
 ### Phase 8: React Router 与菜单体系
 - [x] 确认路由范围与未实现模块行为
 - [x] 设计配置驱动菜单、布局路由和错误边界
-- [ ] 提交并确认设计文档
-- [ ] 实现路由、测试和双视口验收
-- **Status:** in_progress
+- [x] 提交并确认设计文档
+- [x] 实现路由、测试和双视口验收
+- **Status:** complete
 
 ## Key Questions
 1. Mock 请求能否保持未来 Gin 接口替换时页面层不变？
@@ -90,6 +90,10 @@ Phase 8
 | 懒加载后截图早于 ECharts 700ms 入场动画结束 | 1 | 等待两个 canvas 出现并覆盖完整动画周期后截图 |
 | memory 同步命令从错误工作目录解析相对临时路径 | 1 | 改用 RuyiGinReactAdmin 下的绝对临时源路径 |
 | 手写 memory 哈希同步补丁 hunk 行数不一致 | 1 | 修正第二个 hunk 的实际上下文行数后再应用 |
+| React Router 7 移除 RouterProvider fallbackElement | 1 | 使用 React.lazy 与 Suspense 在路由元素层提供固定骨架 |
+| 路由测试中的 Ant Design Avatar 依赖 matchMedia | 1 | 在 jsdom 全局补充标准 MediaQueryList 模拟 |
+| 路由测试的“首页”链接同时命中品牌入口和侧栏菜单 | 1 | 改用侧栏链接的精确 title 定位 |
+| 路由配置中的懒加载组件触发 Fast Refresh lint 警告 | 1 | 将懒加载组件移至专用 route-components 文件 |
 
 ## Notes
 - 后续需求若与固定顶部、固定左栏、内容自适应滚动、全屏占满冲突，先向用户确认。

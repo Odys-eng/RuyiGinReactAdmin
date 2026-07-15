@@ -59,6 +59,14 @@
 - **Status:** in_progress
 - 已选择五个菜单均建立真实路由，Dashboard 保持完整，其余模块使用统一页面壳和空状态。
 - 已确认配置驱动菜单、浏览器 History、懒加载、404 和路由错误状态设计。
+- 首轮类型检查发现 React Router 7 已移除 fallbackElement，已改为路由元素级 React.lazy + Suspense。
+- 路由测试进入真实布局后暴露 jsdom 缺少 matchMedia，已在测试环境补充标准模拟。
+- 根路径重定向、五项菜单路由、配置驱动高亮与面包屑、页面标题、浏览器回退、404 和路由错误状态均已实现。
+- 首页链接测试已改用精确定位，浏览器回退已完整包裹异步 act；3 个测试文件共 8 条测试全部通过且无 act 警告。
+- TypeScript、oxlint、生产构建与体积预算全部通过；首屏同步 JavaScript gzip 为 234.0 KB，低于 350 KB 预算。
+- Playwright 在 1440x900 和 390x844 下完成布局、滚动、Canvas 像素、菜单跳转、标题、高亮、回退和 404 验收，全部通过且控制台无错误。
+- 人工检查桌面与窄屏最终截图，未发现内容重叠、横向溢出或裁切。
+- **Status:** complete
 
 ## Test Results
 | Test | Input | Expected | Actual | Status |

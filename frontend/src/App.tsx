@@ -1,7 +1,7 @@
 import { ConfigProvider } from 'antd'
 import zhCN from 'antd/locale/zh_CN'
-import AdminLayout from './layouts/AdminLayout'
-import DashboardPage from './pages/dashboard/DashboardPage'
+import { RouterProvider } from 'react-router-dom'
+import { router } from './router'
 
 function App() {
   return (
@@ -20,9 +20,7 @@ function App() {
         },
       }}
     >
-      <AdminLayout>
-        <DashboardPage />
-      </AdminLayout>
+      <RouterProvider router={router} />
     </ConfigProvider>
   )
 }

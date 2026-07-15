@@ -1,33 +1,27 @@
 import {
-  AppstoreOutlined,
   BellOutlined,
-  DashboardOutlined,
-  DatabaseOutlined,
   DownOutlined,
   FullscreenOutlined,
   SearchOutlined,
-  SettingOutlined,
-  TeamOutlined,
   UserOutlined,
 } from '@ant-design/icons'
 import { Avatar, Badge, Input, Tooltip } from 'antd'
-import type { PropsWithChildren, ReactNode } from 'react'
+import { useEffect } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { navigationItems } from '../router/navigation'
 
-interface NavigationItem {
-  label: string
-  icon: ReactNode
-  active?: boolean
-}
+function AdminLayout() {
+  const location = useLocation()
+  const currentItem = navigationItems.find((item) =>
+    location.pathname === item.path || location.pathname.startsWith(`${item.path}/`),
+  )
 
-const navigation: NavigationItem[] = [
-  { label: '首页', icon: <DashboardOutlined />, active: true },
-  { label: '数据中心', icon: <DatabaseOutlined /> },
-  { label: '业务管理', icon: <AppstoreOutlined /> },
-  { label: '用户管理', icon: <TeamOutlined /> },
-  { label: '系统设置', icon: <SettingOutlined /> },
-]
+  useEffect(() => {
+    document.title = currentItem
+      ? `${currentItem.title} - 如意管理`
+      : '页面不存在 - 如意管理'
+  }, [currentItem])
 
-function AdminLayout({ children }: PropsWithChildren) {
   const toggleFullscreen = () => {
     if (document.fullscreenElement) {
       void document.exitFullscreen()
@@ -39,13 +33,13 @@ function AdminLayout({ children }: PropsWithChildren) {
   return (
     <div className="admin-shell">
       <header className="topbar">
-        <div className="brand" aria-label="如意管理">
+        <Link className="brand" to="/dashboard" aria-label="如意管理首页">
           <span className="brand-seal">如</span>
           <span className="brand-copy">
             <strong>如意管理</strong>
             <small>RUYI ADMIN</small>
           </span>
-        </div>
+        </Link>
 
         <div className="topbar-tools">
           <Input
@@ -86,17 +80,16 @@ function AdminLayout({ children }: PropsWithChildren) {
       <aside className="sidebar" aria-label="主导航">
         <div className="nav-caption">工作台</div>
         <nav className="nav-list">
-          {navigation.map((item) => (
-            <button
-              type="button"
-              className={`nav-item${item.active ? ' is-active' : ''}`}
-              key={item.label}
-              aria-current={item.active ? 'page' : undefined}
+          {navigationItems.map((item) => (
+            <NavLink
+              className={({ isActive }) => `nav-item${isActive ? ' is-active' : ''}`}
+              key={item.id}
+              to={item.path}
               title={item.label}
             >
               <span className="nav-icon">{item.icon}</span>
               <span className="nav-label">{item.label}</span>
-            </button>
+            </NavLink>
           ))}
         </nav>
         <div className="sidebar-status">
@@ -108,7 +101,9 @@ function AdminLayout({ children }: PropsWithChildren) {
         </div>
       </aside>
 
-      <main className="app-main">{children}</main>
+      <main className="app-main">
+        <Outlet />
+      </main>
     </div>
   )
 }

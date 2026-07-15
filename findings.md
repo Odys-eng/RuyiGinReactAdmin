@@ -56,3 +56,10 @@
 - 优化后业务入口 gzip 10.9 KB，首屏同步 JS gzip 181.5 KB，低于 350 KB 目标。
 - ECharts 异步缓存块 gzip 184.7 KB，不在首屏同步依赖链。
 - 构建后体积检查会验证 manifest、ECharts 异步边界及 400 KB 单块 gzip 硬预算。
+## React Router 与菜单体系验收（2026-07-16）
+
+- 路由入口为 `/dashboard`，并提供 `/data-center`、`/business`、`/users`、`/settings` 与通配 404 页面。
+- 菜单与路由元数据共用 `navigationItems`，页面标题、面包屑和菜单激活态由当前路由推导，避免重复配置漂移。
+- 桌面视口保持 64px 顶栏、224px 侧栏；390px 窄屏保持 64px 顶栏、76px 侧栏，body 锁定且仅 `.app-main` 滚动。
+- 双视口均验证了用户页导航、浏览器回退、404 返回首页和图表非空 Canvas，浏览器控制台无错误。
+- 路由引入后首屏同步 JavaScript gzip 为 234.0 KB，仍满足 350 KB 预算。
