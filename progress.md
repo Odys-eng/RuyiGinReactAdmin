@@ -116,3 +116,9 @@
 - 用户已确认第五节测试门禁、分阶段迁移和模板验收标准。
 - 已将完整设计写入 `docs/superpowers/specs/2026-07-16-general-admin-template-design.md`，准备自审与本地提交。
 - 设计文档自审通过：无占位符、内部矛盾或未声明的范围扩张；Phase 9 设计阶段完成。
+
+### Phase 10: 详细实施计划
+- **Status:** complete
+- 当前会话未提供 writing-plans 技能，使用 planning-with-files 作为替代。
+- 已将实施拆为基线护栏、主题、Dashboard 归档、模块注册、管理壳、共享 UI、Query/API、用户 CRUD、文档和最终验收十个里程碑。
+- 计划明确每阶段文件、测试、验证命令、建议提交点与风险控制，尚未修改实现代码。
