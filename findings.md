@@ -97,3 +97,10 @@
 - 实施顺序固定为：基线护栏与依赖检查、主题 Token、Dashboard 垂直归档、模块注册、管理壳拆分、共享 UI、TanStack Query/API、用户 CRUD、模板文档、最终验收。
 - 目录移动与行为修改分开提交；每个里程碑必须保持类型检查、lint、测试、边界检查和构建可用。
 - 新增依赖限定为首期确需的 `@tanstack/react-query` 与 `zod`；不为实施计划引入 monorepo、Storybook、微前端或低代码框架。
+
+## Milestone 1 主题迁移结果
+
+- `azureRuyiTheme` 已成为 Ant Design、CSS variables 与 ECharts theme 的共同来源，保留 `64/224/76` 布局基线。
+- 品牌与运行时配置已从启动入口拆出；管理壳品牌文案将在布局拆分时通过配置注入，避免 `layouts -> app` 反向依赖。
+- `import.meta.env.DEV` 必须保留在生产可静态分析的入口分支中；跨模块封装会导致 Rolldown 保留 MSW 动态 chunk。
+- 双视口自动与人工验收未发现视觉回归，首屏同步 JavaScript gzip 从 234.0 KB 轻微增加到 235.3 KB。

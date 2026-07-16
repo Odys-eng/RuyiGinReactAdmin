@@ -1,41 +1,9 @@
-:root {
-  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-  color: #17324d;
-  background: #eef3f7;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  letter-spacing: 0;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  overflow: hidden;
-}
-
-button,
-input {
-  font: inherit;
-  letter-spacing: 0;
-}
-
-button {
-  color: inherit;
-}
-
 .admin-shell {
   width: 100vw;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: #eef3f7;
+  background: var(--ruyi-color-bg-canvas, #eef3f7);
 }
 
 .topbar {
@@ -44,7 +12,7 @@ button {
   inset: 0 0 auto 0;
   display: flex;
   align-items: center;
-  height: 64px;
+  height: var(--ruyi-layout-header-height, 64px);
   color: #ffffff;
   background: #0b3d66;
   border-bottom: 1px solid rgba(255, 255, 255, 0.13);
@@ -53,10 +21,10 @@ button {
 
 .brand {
   display: flex;
-  flex: 0 0 224px;
+  flex: 0 0 var(--ruyi-layout-sidebar-width, 224px);
   align-items: center;
   gap: 11px;
-  height: 64px;
+  height: var(--ruyi-layout-header-height, 64px);
   padding: 0 18px;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
   text-decoration: none;
@@ -105,7 +73,7 @@ button {
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  height: 64px;
+  height: var(--ruyi-layout-header-height, 64px);
   padding: 0 18px;
 }
 
@@ -191,9 +159,9 @@ button {
 .sidebar {
   position: fixed;
   z-index: 15;
-  inset: 64px auto 0 0;
+  inset: var(--ruyi-layout-header-height, 64px) auto 0 0;
   display: flex;
-  width: 224px;
+  width: var(--ruyi-layout-sidebar-width, 224px);
   flex-direction: column;
   color: #c8d6e3;
   background: #103653;
@@ -304,15 +272,15 @@ button {
 
 .app-main {
   position: fixed;
-  inset: 64px 0 0 224px;
+  inset: var(--ruyi-layout-header-height, 64px) 0 0 var(--ruyi-layout-sidebar-width, 224px);
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: #eef3f7;
+  background: var(--ruyi-color-bg-canvas, #eef3f7);
 }
 
 .dashboard-page {
-  width: min(100%, 1680px);
+  width: min(100%, var(--ruyi-layout-content-max-width, 1680px));
   min-height: 100%;
   margin: 0 auto;
   padding: 24px 28px 18px;
@@ -320,7 +288,7 @@ button {
 
 .module-page,
 .system-state-page {
-  width: min(100%, 1680px);
+  width: min(100%, var(--ruyi-layout-content-max-width, 1680px));
   min-height: 100%;
   margin: 0 auto;
   padding: 24px 28px 18px;
@@ -413,7 +381,7 @@ button {
 }
 
 .route-loading {
-  width: min(100%, 1680px);
+  width: min(100%, var(--ruyi-layout-content-max-width, 1680px));
   min-height: 100%;
   margin: 0 auto;
   padding: 36px 28px;
@@ -808,7 +776,7 @@ button {
 
 @media (max-width: 900px) {
   .brand {
-    flex-basis: 76px;
+    flex-basis: var(--ruyi-layout-sidebar-collapsed-width, 76px);
     justify-content: center;
     padding: 0;
   }
@@ -821,7 +789,7 @@ button {
   }
 
   .sidebar {
-    width: 76px;
+    width: var(--ruyi-layout-sidebar-collapsed-width, 76px);
   }
 
   .nav-list {
@@ -844,7 +812,7 @@ button {
   }
 
   .app-main {
-    left: 76px;
+    left: var(--ruyi-layout-sidebar-collapsed-width, 76px);
   }
 
   .dashboard-page {

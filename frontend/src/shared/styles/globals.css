@@ -1,0 +1,17 @@
+:root {
+  font-family: var(--ruyi-font-family, Inter, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif);
+  color: var(--ruyi-color-text-primary, #17324d);
+  background: var(--ruyi-color-bg-canvas, #eef3f7);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  letter-spacing: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}

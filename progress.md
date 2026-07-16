@@ -133,3 +133,12 @@
 - 已实现 TypeScript AST 依赖边界检查，2 条 Node fixture 测试与真实源码扫描通过。
 - TypeScript、oxlint、8 条 React 测试、生产构建和 234.0 KB 首屏预算通过，准备提交 Milestone 0。
 - Milestone 0 已完成，变更仅涉及工程护栏和测试基线，不改变页面行为与视觉。
+
+### Phase 12: Milestone 1 品牌配置与统一主题 Token
+- **Status:** in_progress
+- 开始建立 `azureRuyiTheme` 单一主题源，统一 Ant Design、CSS variables 与 ECharts 配色。
+- 品牌与运行时配置先用于启动元数据；管理壳品牌注入留到布局拆分里程碑，避免 `layouts -> app` 反向依赖。
+- 首次构建发现跨模块封装 DEV 判断阻止 MSW 静态裁剪；已恢复 main 中的编译期 DEV 分支，避免生产 Mock chunk。
+- 主题契约 3 条测试与完整 11 条 React 测试通过；生产构建未包含 MSW chunk，首屏同步 JS 为 235.3 KB。
+- Playwright 桌面与窄屏检查全部通过，人工截图确认颜色、间距、Canvas 和单滚动布局无回归。
+- Milestone 1 完成，准备本地提交，不推送。

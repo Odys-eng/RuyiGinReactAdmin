@@ -1,33 +1,35 @@
 import ReactEChartsCore from 'echarts-for-react/esm/core'
+import { azureRuyiTheme, createEchartsTheme } from '@shared/theme'
 import echarts from '../charts/echarts'
 import type { TrendPoint } from '../types/dashboard'
+
+const chartTheme = createEchartsTheme(azureRuyiTheme)
 
 function TrendChart({ data }: { data: TrendPoint[] }) {
   const option = {
     animationDuration: 700,
-    color: ['#1769aa', '#17a2a4'],
     tooltip: { trigger: 'axis' },
     legend: {
       top: 0,
       right: 0,
       data: ['访问量', '订单数'],
-      textStyle: { color: '#5d6b7b' },
+      textStyle: { color: azureRuyiTheme.component.chart.legendText },
     },
     grid: { top: 42, left: 12, right: 16, bottom: 4, containLabel: true },
     xAxis: {
       type: 'category',
       boundaryGap: false,
       data: data.map((item) => item.date),
-      axisLine: { lineStyle: { color: '#d9e2ec' } },
-      axisLabel: { color: '#7b8794' },
+      axisLine: { lineStyle: { color: azureRuyiTheme.component.chart.axisLine } },
+      axisLabel: { color: azureRuyiTheme.component.chart.axisLabel },
       axisTick: { show: false },
     },
     yAxis: [
       {
         type: 'value',
         splitNumber: 4,
-        axisLabel: { color: '#7b8794' },
-        splitLine: { lineStyle: { color: '#edf2f7' } },
+        axisLabel: { color: azureRuyiTheme.component.chart.axisLabel },
+        splitLine: { lineStyle: { color: azureRuyiTheme.component.chart.splitLine } },
       },
       {
         type: 'value',
@@ -45,7 +47,7 @@ function TrendChart({ data }: { data: TrendPoint[] }) {
         symbolSize: 7,
         data: data.map((item) => item.visits),
         lineStyle: { width: 3 },
-        areaStyle: { color: 'rgba(23, 105, 170, 0.11)' },
+        areaStyle: { color: azureRuyiTheme.component.chart.areaFill },
       },
       {
         name: '订单数',
@@ -64,7 +66,8 @@ function TrendChart({ data }: { data: TrendPoint[] }) {
     <ReactEChartsCore
       echarts={echarts}
       option={option}
-      style={{ height: 286 }}
+      theme={chartTheme}
+      style={{ height: azureRuyiTheme.component.chart.height }}
       opts={{ renderer: 'canvas' }}
     />
   )
