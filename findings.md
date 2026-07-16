@@ -63,3 +63,31 @@
 - 桌面视口保持 64px 顶栏、224px 侧栏；390px 窄屏保持 64px 顶栏、76px 侧栏，body 锁定且仅 `.app-main` 滚动。
 - 双视口均验证了用户页导航、浏览器回退、404 返回首页和图表非空 Canvas，浏览器控制台无错误。
 - 路由引入后首屏同步 JavaScript gzip 为 234.0 KB，仍满足 350 KB 预算。
+
+## 通用管理系统架构初步发现（2026-07-16）
+
+- 当前项目已具备模板雏形：固定管理布局、配置驱动一级菜单、路由级懒加载、HTTP 服务层、MSW、图表异步边界、测试与体积预算。
+- `frontend/src/index.css` 同时包含全局基础、布局、通用面板、Dashboard 业务组件、状态页面和响应式规则，复制后改造容易产生跨模块样式影响。
+- `MetricCard` 直接依赖 `DashboardMetric`，图标映射也按 Dashboard 指标 id 硬编码，尚不能作为通用数据展示组件复用。
+- `navigation.tsx` 将纯路由元数据与 ReactNode 图标实例混合，未来权限、菜单分组、远程菜单和插件注册需要更稳定的配置契约。
+- `App.tsx` 直接内嵌 Ant Design token；主题 token、品牌配置和运行时应用配置应形成独立边界。
+- `main.tsx` 直接处理 Mock 启动和应用渲染；未来还需容纳查询客户端、认证、权限、国际化与全局错误处理，适合拆为 provider/bootstrap 层。
+- 适合优先建设“仓库内可复用基础层 + 约定式业务模块”，待出现第二个真实项目后再决定是否抽成独立 npm 包，避免过早稳定错误 API。
+
+## 专家评审阶段性共识
+
+- 组件库与业务模块专家一致推荐“单仓分层、成熟后抽包”，先建立稳定依赖边界和公共出口，不立刻承担多包版本发布成本。
+- 推荐依赖方向为 `app -> layouts/modules -> shared/design-system`，底层禁止反向依赖业务模块，业务模块之间默认不直接引用。
+- Dashboard 应按垂直功能归档：API、模型、查询、Mock、组件、页面和测试共同放在模块目录，不再散落到全局 `components/services/types/mocks`。
+- 路由、菜单、权限元数据和模块 Mock 应通过 `AppModule` 注册协议聚合，移除按模块 id 特判页面的中央分支。
+- Ant Design 不应被无差别二次包装；只提炼具有统一产品策略或重复交互的组合组件。
+- 第一批共享组件应聚焦 `PageContainer`、`PageHeader`、`Surface/ContentPanel`、`AsyncState`、`StatisticCard`，DataTable/FormDialog 等应由真实 CRUD 模块驱动后再抽象。
+- 主题应以语义 token 为单一事实源，并统一派生 Ant Design、CSS variables 与 ECharts 配色；布局尺寸也进入 token。
+- 每个模块和公共组件只通过 `index.ts` 暴露稳定接口，禁止跨边界深层导入；约 200-250 行作为职责复查信号，不作为机械拆文件标准。
+
+## 用户确认
+
+- 第一阶段交付形态选择“可复制模板”：保留 `frontend/backend`，在应用源码内形成可拆边界；暂不建立独立 npm workspace 包。
+- 第一阶段包含完整用户管理 CRUD 示例，但不抽象万能 `CrudPage`；共享组件必须由真实重复模式驱动。
+- 权限范围为菜单、路由、按钮权限码及 Mock 当前用户过滤；登录页、Token 刷新和真实鉴权不在本阶段。
+- 主题采用配置级换肤：复制项目后可通过品牌与语义 token 配置替换名称、Logo、主色、布局尺寸和图表配色；不实现运行时多主题。
