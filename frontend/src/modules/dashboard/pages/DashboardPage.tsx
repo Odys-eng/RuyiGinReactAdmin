@@ -1,13 +1,12 @@
 import { ReloadOutlined } from '@ant-design/icons'
-import { Button, Result, Skeleton } from 'antd'
-import { useCallback, useEffect, useState } from 'react'
+import { Alert, Button, Result, Skeleton } from 'antd'
 import LazyChart from '../../../components/LazyChart'
 import SectionPanel from '../../../components/SectionPanel'
-import { getDashboardOverview } from '../api/dashboard.api'
+import { getApiErrorMessage } from '@shared/api'
 import ActivityList from '../components/ActivityList'
 import MetricCard from '../components/MetricCard'
 import TodoList from '../components/TodoList'
-import type { DashboardOverview } from '../model/dashboard.types'
+import { useDashboardOverviewQuery } from '../queries/dashboard.queries'
 import '../styles/dashboard-page.css'
 import '../styles/dashboard-metrics.css'
 import '../styles/dashboard-lists.css'
@@ -35,30 +34,8 @@ function DashboardSkeleton() {
 }
 
 function DashboardPage() {
-  const [data, setData] = useState<DashboardOverview | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [requestKey, setRequestKey] = useState(0)
-
-  const refresh = useCallback(() => setRequestKey((key) => key + 1), [])
-
-  useEffect(() => {
-    const controller = new AbortController()
-    setLoading(true)
-    setError(null)
-
-    getDashboardOverview(controller.signal)
-      .then(setData)
-      .catch((reason: unknown) => {
-        if (reason instanceof DOMException && reason.name === 'AbortError') return
-        setError(reason instanceof Error ? reason.message : '数据加载失败，请稍后重试')
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false)
-      })
-
-    return () => controller.abort()
-  }, [requestKey])
+  const { data, error, isError, isFetching, isPending, refetch } = useDashboardOverviewQuery()
+  const refresh = () => void refetch()
 
   const dateText = new Intl.DateTimeFormat('zh-CN', {
     year: 'numeric',
@@ -75,24 +52,32 @@ function DashboardPage() {
           <h1>下午好，王管理员</h1>
           <p>{dateText} · 今日各项服务运行平稳</p>
         </div>
-        <Button icon={<ReloadOutlined />} onClick={refresh} loading={loading}>
+        <Button icon={<ReloadOutlined />} onClick={refresh} loading={isFetching}>
           刷新数据
         </Button>
       </section>
 
-      {loading && !data ? (
+      {isPending ? (
         <DashboardSkeleton />
-      ) : error ? (
+      ) : isError && !data ? (
         <div className="state-panel">
           <Result
             status="error"
             title="首页数据加载失败"
-            subTitle={error}
+            subTitle={getApiErrorMessage(error)}
             extra={<Button type="primary" onClick={refresh}>重新加载</Button>}
           />
         </div>
       ) : data ? (
         <>
+          {isError && (
+            <Alert
+              showIcon
+              type="warning"
+              message="数据刷新失败，当前展示上次成功结果"
+              description={getApiErrorMessage(error)}
+            />
+          )}
           <section className="metric-grid" aria-label="核心经营指标">
             {data.metrics.map((metric) => <MetricCard metric={metric} key={metric.id} />)}
           </section>

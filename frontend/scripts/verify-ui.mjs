@@ -94,12 +94,15 @@ try {
 
     await page.getByTitle('用户管理').click()
     await page.getByRole('heading', { name: '用户管理' }).waitFor()
+    await page.getByText('林清和').waitFor()
     const userRouteChecks = {
       path: new URL(page.url()).pathname === '/users',
       title: (await page.title()) === '用户管理 - 如意管理',
       menuActive: await page.getByTitle('用户管理').getAttribute('aria-current') === 'page',
-      emptyState: await page.getByText('暂无用户数据').isVisible(),
+      searchReady: await page.getByLabel('搜索用户').isVisible(),
+      tableReady: await page.getByRole('table').isVisible(),
     }
+    await page.screenshot({ path: join(outputDir, `users-${viewport.name}.png`), fullPage: false })
 
     await page.goBack({ waitUntil: 'networkidle' })
     await page.getByText('经营总览').waitFor()

@@ -15,6 +15,6 @@ describe('module registry', () => {
 
   it('只加载已注册模块声明的 Mock handlers', async () => {
     const handlers = await loadModuleMockHandlers(appModules)
-    expect(handlers).toHaveLength(1)
+    expect(handlers).toHaveLength(6)
   })
 })

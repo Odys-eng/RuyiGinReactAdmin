@@ -1,0 +1,4 @@
+import { Alert, Button, Drawer, Form, Space } from 'antd'
+import type { FormDrawerProps } from './FormDrawer.types'
+import styles from './FormDrawer.module.css'
+export function FormDrawer<T extends object>({ cancelText='取消', children, form, okText='保存', onClose, onSubmit, open, submitError, submitting, title, width=520 }:FormDrawerProps<T>){ return <Drawer open={open} title={title} size={width} onClose={onClose} destroyOnHidden footer={<div className={styles.footer}><Space><Button onClick={onClose}>{cancelText}</Button><Button type="primary" loading={submitting} onClick={()=>form.submit()}>{okText}</Button></Space></div>}><Form<T> form={form} layout="vertical" onFinish={onSubmit} requiredMark="optional">{submitError&&<Alert className={styles.error} type="error" showIcon message={submitError}/>} {children}</Form></Drawer> }

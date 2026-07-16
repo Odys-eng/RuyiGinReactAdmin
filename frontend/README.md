@@ -1,32 +1,31 @@
-# React + TypeScript + Vite
+# Ruyi Admin Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## 技术栈
 
-Currently, two official plugins are available:
+React 19、TypeScript 6、Vite 8、Ant Design 6、TanStack Query、Zod、ECharts、MSW、Vitest 与 Playwright。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 分层
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+src/
+  app/       # Provider、路由和应用装配
+  layouts/   # 可配置管理壳
+  modules/   # 垂直业务模块
+  shared/    # UI、API、权限、主题和通用能力
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+依赖方向为 `app -> layouts/modules -> shared`。业务模块不得互相深层导入，公共能力只通过目录 `index.ts` 暴露。
+
+## 常用命令
+
+```powershell
+npm.cmd run dev
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd test -- --pool=threads --maxWorkers=1
+npm.cmd run boundaries
+npm.cmd run build
+npm.cmd run verify:ui
+```
+
+开发环境启用 MSW；生产构建会静态移除 Mock handlers。新增模块需在 `src/app/router/module-registry.ts` 显式注册。

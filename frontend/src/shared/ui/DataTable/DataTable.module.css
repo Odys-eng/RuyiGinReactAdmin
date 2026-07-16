@@ -1,0 +1,1 @@
+.table { min-width:0; overflow:hidden; }.table :global(.ant-table-wrapper),.table :global(.ant-spin-nested-loading) { min-width:0; }.table :global(.ant-table-thead > tr > th) { white-space:nowrap; background:#f2f7fa; }.table :global(.ant-pagination) { margin-bottom:0; }

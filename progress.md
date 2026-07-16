@@ -179,3 +179,11 @@
 - 新增 2 条管理壳集成测试；完整 19 条 React 测试、边界检查、生产构建和双视口 Playwright 通过。
 - 首屏同步 JS 为 236.3 KB；人工截图确认品牌文字恢复白色且桌面/窄屏无视觉回归。
 - Milestone 4 完成，准备本地提交，不推送。
+
+### Phase 16: 通用管理模板交付
+- **Status:** complete
+- 新增共享 UI、统一 API/Query Provider、Dashboard Query 迁移和用户管理完整 CRUD。
+- 用户模块按 api/model/queries/components/pages/mocks 垂直拆分并注册自身路由、权限与 Mock。
+- 补充根 README、前端 README、架构边界、模块创建和品牌主题定制文档。
+- typecheck、lint、边界检查、生产构建和桌面/窄屏 Playwright 视觉验收通过。
+- 用户管理桌面与窄屏均显示真实 Mock 数据，布局无重叠，只有内容区滚动。

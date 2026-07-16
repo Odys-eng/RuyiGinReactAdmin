@@ -7,6 +7,14 @@ import { server } from '../mocks/server'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 
+class ResizeObserverMock {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
+Object.assign(globalThis, { ResizeObserver: ResizeObserverMock })
+
 let defaultHandlers: RequestHandler[] = []
 
 Object.defineProperty(window, 'matchMedia', {

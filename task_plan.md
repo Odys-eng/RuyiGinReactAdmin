@@ -4,7 +4,7 @@
 完成 `frontend` React 管理首页与 Mock 接口，预留 `backend`，通过构建、测试和响应式视觉检查后在默认浏览器中打开真实页面。
 
 ## Current Phase
-Phase 15
+Phase 16
 
 ## Phases
 
@@ -119,6 +119,14 @@ Phase 15
 - [x] 将布局结构、响应式与动效迁入 CSS Module
 - [x] 增加管理壳集成测试并通过全量验证
 - [x] 完成双视口视觉检查与本地提交
+- **Status:** complete
+
+### Phase 16: Milestone 5-9 通用模板交付
+- [x] 提炼共享 UI 并迁移真实 CRUD 消费者
+- [x] 接入 TanStack Query、Zod 与统一 API 错误模型
+- [x] 实现用户管理完整 CRUD 与模块 Mock
+- [x] 补充模板架构与二次开发文档
+- [x] 完成自动化构建与双视口视觉验收
 - **Status:** complete
 
 ## Key Questions

@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import { HttpResponse, http } from 'msw'
 import { describe, expect, it, vi } from 'vitest'
+import { renderWithProviders } from '@shared/testing'
 import { server } from '../../../mocks/server'
 import DashboardPage from './DashboardPage'
 
@@ -14,7 +15,7 @@ vi.mock('../components/DistributionChart', () => ({
 
 describe('DashboardPage', () => {
   it('通过 Mock API 展示首页数据', async () => {
-    render(<DashboardPage />)
+    renderWithProviders(<DashboardPage />)
 
     expect(screen.getByLabelText('正在加载首页数据')).toBeInTheDocument()
     expect(await screen.findByText('今日访问', {}, { timeout: 2500 })).toBeInTheDocument()
@@ -30,10 +31,10 @@ describe('DashboardPage', () => {
       ),
     )
 
-    render(<DashboardPage />)
+    renderWithProviders(<DashboardPage />)
 
     expect(await screen.findByText('首页数据加载失败')).toBeInTheDocument()
-    expect(screen.getByText('数据加载失败，请稍后重试')).toBeInTheDocument()
+    expect(screen.getByText('服务暂时不可用，请稍后重试')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '重新加载' })).toBeInTheDocument()
   })
 })

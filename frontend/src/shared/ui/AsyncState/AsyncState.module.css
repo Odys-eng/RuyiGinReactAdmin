@@ -1,0 +1,5 @@
+.state { display: grid; min-height: 240px; padding: 24px; place-items: center; background: rgba(255,255,255,.82); border: 1px solid var(--ruyi-color-border); border-radius: var(--ruyi-border-radius); }
+.state :global(.ant-skeleton) { width: 100%; }
+.state :global(.ant-empty-description span) { display: flex; flex-direction: column; gap: 5px; }
+.state :global(.ant-empty-description strong) { color: var(--ruyi-color-text-primary); }
+.state :global(.ant-empty-description small) { color: var(--ruyi-color-text-muted); }

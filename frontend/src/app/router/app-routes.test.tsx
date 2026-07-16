@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import { mockCurrentUser, PermissionProvider, type CurrentUser } from '@shared/auth'
+import { createQueryTestWrapper } from '@shared/testing/render-with-providers'
 import RouteLoading from '../../components/RouteLoading'
 import { appRoutes } from './routes'
 
@@ -18,12 +19,15 @@ vi.mock('../../modules/dashboard/components/DistributionChart', () => ({
 
 function renderRouter(initialEntries: string[], user: CurrentUser = mockCurrentUser) {
   const router = createMemoryRouter(appRoutes, { initialEntries })
+  const QueryWrapper = createQueryTestWrapper()
   render(
-    <ConfigProvider>
-      <PermissionProvider user={user}>
-        <RouterProvider router={router} />
-      </PermissionProvider>
-    </ConfigProvider>,
+    <QueryWrapper>
+      <ConfigProvider>
+        <PermissionProvider user={user}>
+          <RouterProvider router={router} />
+        </PermissionProvider>
+      </ConfigProvider>
+    </QueryWrapper>,
   )
   return router
 }
@@ -42,7 +46,7 @@ describe('应用路由', () => {
 
     await user.click(await screen.findByRole('link', { name: /用户管理/ }))
     expect(await screen.findByRole('heading', { name: '用户管理' })).toBeInTheDocument()
-    expect(screen.getByText('暂无用户数据')).toBeInTheDocument()
+    expect(screen.getByLabelText('搜索用户')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /用户管理/ })).toHaveAttribute('aria-current', 'page')
     expect(document.title).toBe('用户管理 - 如意管理')
 

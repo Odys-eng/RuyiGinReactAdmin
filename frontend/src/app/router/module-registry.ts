@@ -1,8 +1,9 @@
 import { dashboardModule } from '@modules/dashboard'
+import { usersModule } from '@modules/users'
 import type { AdminModule, AdminNavigationItem } from '@shared/config'
 import { placeholderModules } from './placeholder-modules'
 
-export const appModules: AdminModule[] = [dashboardModule, ...placeholderModules]
+export const appModules: AdminModule[] = [dashboardModule, usersModule, ...placeholderModules]
 
 export function createNavigationItems(modules: readonly AdminModule[]): AdminNavigationItem[] {
   return [...modules]

@@ -34,19 +34,6 @@ const placeholderItems: AdminNavigationItem[] = [
     },
   },
   {
-    id: 'users',
-    path: '/users',
-    label: '用户管理',
-    title: '用户管理',
-    breadcrumb: '用户管理',
-    icon: 'team',
-    permission: 'user:view',
-    module: {
-      emptyTitle: '暂无用户数据',
-      emptyDescription: '用户与组织数据接入后将在此呈现',
-    },
-  },
-  {
     id: 'settings',
     path: '/settings',
     label: '系统设置',
