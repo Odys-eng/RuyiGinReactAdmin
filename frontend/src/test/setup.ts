@@ -3,6 +3,8 @@ import { cleanup } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll, vi } from 'vitest'
 import { server } from '../mocks/server'
 
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query: string) => ({

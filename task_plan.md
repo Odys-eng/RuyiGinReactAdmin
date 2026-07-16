@@ -4,7 +4,7 @@
 完成 `frontend` React 管理首页与 Mock 接口，预留 `backend`，通过构建、测试和响应式视觉检查后在默认浏览器中打开真实页面。
 
 ## Current Phase
-Phase 10
+Phase 11
 
 ## Phases
 
@@ -76,6 +76,14 @@ Phase 10
 - [x] 写入实施计划并等待用户审阅
 - **Status:** complete
 
+### Phase 11: Milestone 0 架构迁移护栏
+- [x] 清理 React 测试环境与异步更新警告
+- [x] 配置 `@app/@layouts/@modules/@shared/@pages` 路径别名
+- [x] 实现基于 TypeScript AST 的依赖边界检查及 fixture 测试
+- [x] 接入 npm scripts 并通过全量验证
+- [x] 本地提交，不推送
+- **Status:** complete
+
 ## Key Questions
 1. Mock 请求能否保持未来 Gin 接口替换时页面层不变？
 2. 桌面与窄屏下是否都满足固定导航、内容独立滚动和无重叠？
@@ -114,6 +122,8 @@ Phase 10
 | 路由测试中的 Ant Design Avatar 依赖 matchMedia | 1 | 在 jsdom 全局补充标准 MediaQueryList 模拟 |
 | 路由测试的“首页”链接同时命中品牌入口和侧栏菜单 | 1 | 改用侧栏链接的精确 title 定位 |
 | 路由配置中的懒加载组件触发 Fast Refresh lint 警告 | 1 | 将懒加载组件移至专用 route-components 文件 |
+| TypeScript 6 将 `baseUrl` 视为即将移除并要求无 baseUrl 的 paths 显式相对 | 1 | 删除 `baseUrl`，将 paths 目标改为 `./src/*` |
+| Vitest 默认收集 scripts 下的 Node 边界测试 | 1 | 将 Vitest include 限定为 `src/**/*.test.{ts,tsx}`，Node 测试独立运行 |
 
 ## Phase 9 Constraints
 - 设计确认前不修改实现代码。

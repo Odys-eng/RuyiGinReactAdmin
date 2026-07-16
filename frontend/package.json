@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/check-bundle-size.mjs",
+    "boundaries": "node scripts/check-import-boundaries.mjs",
+    "boundaries:test": "node --test scripts/check-import-boundaries.test.mjs",
+    "build": "node scripts/check-import-boundaries.mjs && tsc -b && vite build && node scripts/check-bundle-size.mjs",
     "bundle:check": "node scripts/check-bundle-size.mjs",
     "lint": "oxlint",
     "typecheck": "tsc -b --pretty false",

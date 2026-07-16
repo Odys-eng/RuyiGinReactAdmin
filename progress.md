@@ -122,3 +122,14 @@
 - 当前会话未提供 writing-plans 技能，使用 planning-with-files 作为替代。
 - 已将实施拆为基线护栏、主题、Dashboard 归档、模块注册、管理壳、共享 UI、Query/API、用户 CRUD、文档和最终验收十个里程碑。
 - 计划明确每阶段文件、测试、验证命令、建议提交点与风险控制，尚未修改实现代码。
+
+### Phase 11: Milestone 0 架构迁移护栏
+- **Status:** in_progress
+- 开始清理现有 React `act(...)` 测试警告、配置路径别名并建立依赖边界自动检查。
+- 本阶段不改变页面功能、布局或视觉。
+- 首轮类型检查发现 TypeScript 6 不再接受未抑制的 `baseUrl`；已删除该非必需配置，不使用弃用抑制。
+- React 8 条测试均通过且 `act(...)` 警告已消失；发现 Vitest 误收集 Node 边界测试，已限定组件测试目录。
+- 已配置五个架构路径别名，使用 TypeScript 6 兼容的无 `baseUrl` 相对 paths。
+- 已实现 TypeScript AST 依赖边界检查，2 条 Node fixture 测试与真实源码扫描通过。
+- TypeScript、oxlint、8 条 React 测试、生产构建和 234.0 KB 首屏预算通过，准备提交 Milestone 0。
+- Milestone 0 已完成，变更仅涉及工程护栏和测试基线，不改变页面行为与视觉。

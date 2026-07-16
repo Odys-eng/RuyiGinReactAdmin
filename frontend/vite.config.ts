@@ -1,9 +1,21 @@
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
+
+const fromSrc = (path: string) => fileURLToPath(new URL(`./src/${path}`, import.meta.url))
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      '@app': fromSrc('app'),
+      '@layouts': fromSrc('layouts'),
+      '@modules': fromSrc('modules'),
+      '@pages': fromSrc('pages'),
+      '@shared': fromSrc('shared'),
+    },
+  },
   build: {
     manifest: true,
     chunkSizeWarningLimit: 600,
@@ -35,6 +47,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
+    include: ['src/**/*.test.{ts,tsx}'],
     css: true,
   },
 })
