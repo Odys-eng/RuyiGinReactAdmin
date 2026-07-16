@@ -2,6 +2,37 @@
 
 可复制后二次开发的通用后台管理系统模板，默认采用“如意国风科技蓝”主题。目前前端功能完整可运行，后端目录作为未来 Gin 服务的接入位置，开发环境由 MSW 提供 Mock API。
 
+`React 19` · `TypeScript 6` · `Vite 8` · `Ant Design 6` · `TanStack Query` · `ECharts` · `MSW`
+
+## 项目预览
+
+### 经营总览
+
+![如意管理经营总览桌面端](assets/screenshots/dashboard-desktop.png)
+
+Dashboard 使用统一主题 Token 驱动指标卡、趋势图和业务分布图，保留后台工具所需的信息密度，并通过玻璃材质、科技网格和克制动效强化“如意国风科技蓝”的产品识别。
+
+### 用户管理
+
+![如意管理用户管理桌面端](assets/screenshots/users-desktop.png)
+
+用户管理是模板中的完整 CRUD 示例，覆盖筛选、分页、新增、编辑、启停、删除、权限控制、查询缓存和 Mock API，可作为后续业务模块的开发参考。
+
+### 响应式布局
+
+<table>
+  <tr>
+    <td width="50%" align="center"><strong>Dashboard 窄屏</strong></td>
+    <td width="50%" align="center"><strong>用户管理窄屏</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/dashboard-narrow.png" alt="Dashboard 窄屏效果" width="390"></td>
+    <td align="center"><img src="assets/screenshots/users-narrow.png" alt="用户管理窄屏效果" width="390"></td>
+  </tr>
+</table>
+
+窄屏下侧栏收缩为 76px，表格保持横向滚动能力，页面仍然只有主内容区滚动，不引入 body 与内容区双重滚动。
+
 ## 功能概览
 
 - 固定 64px 顶栏、桌面 224px 侧栏、窄屏 76px 侧栏。
@@ -152,4 +183,4 @@ npm.cmd run verify:ui
 
 ## Git 约定
 
-当前开发工作在本地 `dev` 分支提交。除非明确要求，不推送远端。
+仓库使用 `main` 作为唯一长期分支。功能开发建议在本地临时分支完成，经测试后快进或合并到 `main`，远程只保留 `main`。
