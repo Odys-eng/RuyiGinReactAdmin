@@ -1,0 +1,110 @@
+.todo-list,
+.activity-list {
+  display: flex;
+  min-height: 226px;
+  flex-direction: column;
+}
+
+.todo-item {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--ruyi-color-border-subtle);
+}
+
+.todo-item:last-child,
+.activity-item:last-child {
+  border-bottom: 0;
+}
+
+.todo-item.is-complete .todo-copy {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.todo-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.todo-copy strong {
+  overflow: hidden;
+  color: #344b60;
+  font-size: 13px;
+  font-weight: 560;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.todo-copy span {
+  color: #8a97a5;
+  font-size: 11px;
+}
+
+.todo-item .ant-tag {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.activity-item {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 11px;
+  border-bottom: 1px solid var(--ruyi-color-border-subtle);
+}
+
+.activity-icon {
+  display: grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.activity-create { color: var(--ruyi-color-brand); background: var(--ruyi-color-brand-soft); }
+.activity-approve { color: #178262; background: var(--ruyi-color-success-soft); }
+.activity-update { color: #9b711d; background: #f7f0df; }
+.activity-alert { color: var(--ruyi-color-error); background: var(--ruyi-color-error-soft); }
+
+.activity-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.activity-copy p {
+  margin: 0 0 3px;
+  overflow: hidden;
+  color: #6b7b8b;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activity-copy strong,
+.activity-copy span {
+  color: #344b60;
+  font-weight: 580;
+}
+
+.activity-copy time {
+  color: #9aa6b2;
+  font-size: 10px;
+}
+
+.todo-item,
+.activity-item {
+  transition: background-color var(--ruyi-motion-duration-fast) ease, padding var(--ruyi-motion-duration-fast) ease;
+}
+
+.todo-item:hover,
+.activity-item:hover {
+  padding-right: 8px;
+  padding-left: 8px;
+  background: linear-gradient(90deg, rgba(224, 243, 249, 0.46), transparent);
+}

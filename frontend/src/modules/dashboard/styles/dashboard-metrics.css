@@ -1,0 +1,141 @@
+.metric-card {
+  position: relative;
+  min-width: 0;
+  min-height: 146px;
+  padding: 18px 18px 16px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(247, 252, 254, 0.76));
+  border: 1px solid var(--ruyi-surface-glass-border);
+  border-top-width: 1px;
+  border-radius: var(--ruyi-border-radius);
+  box-shadow: inset 0 1px 0 var(--ruyi-surface-glass-highlight), var(--ruyi-surface-shadow);
+  backdrop-filter: blur(16px) saturate(118%);
+  transform: perspective(900px) translateZ(0);
+  transform-style: preserve-3d;
+  transition: border-color var(--ruyi-motion-duration-base) ease, box-shadow var(--ruyi-motion-duration-base) ease, transform var(--ruyi-motion-duration-base) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.metric-blue { --metric-color: var(--ruyi-color-brand); --metric-soft: var(--ruyi-color-brand-soft); }
+.metric-cyan { --metric-color: #159a9c; --metric-soft: var(--ruyi-color-cyan-soft); }
+.metric-green { --metric-color: #178262; --metric-soft: var(--ruyi-color-success-soft); }
+.metric-red { --metric-color: var(--ruyi-color-error); --metric-soft: var(--ruyi-color-error-soft); }
+
+.metric-card::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  content: '';
+  background: linear-gradient(180deg, var(--metric-color), color-mix(in srgb, var(--metric-color) 35%, transparent));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--metric-color) 34%, transparent);
+}
+
+.metric-card::after {
+  position: absolute;
+  top: -64px;
+  right: 0;
+  width: 144px;
+  height: 144px;
+  content: '';
+  background: radial-gradient(circle, color-mix(in srgb, var(--metric-color) 16%, transparent), transparent 68%);
+  pointer-events: none;
+  transition: transform 300ms ease;
+}
+
+.metric-head,
+.metric-foot,
+.metric-value-row {
+  display: flex;
+  align-items: center;
+}
+
+.metric-head {
+  justify-content: space-between;
+}
+
+.metric-label {
+  color: #657586;
+  font-size: 13px;
+}
+
+.metric-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: var(--metric-color);
+  font-size: 17px;
+  background: var(--metric-soft);
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--metric-color) 10%, transparent);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.metric-value-row {
+  min-height: 52px;
+  padding-top: 7px;
+}
+
+.metric-value {
+  overflow-wrap: anywhere;
+  color: var(--ruyi-color-text-primary);
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 680;
+  line-height: 1.2;
+}
+
+.metric-value small {
+  margin-left: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.metric-foot {
+  gap: 8px;
+  color: #8a97a5;
+  font-size: 11px;
+}
+
+.trend-up,
+.trend-down {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+}
+
+.trend-up { color: #178262; }
+.trend-down { color: var(--ruyi-color-error); }
+
+.metric-card:hover {
+  border-color: color-mix(in srgb, var(--metric-color) 34%, #dce8ef);
+  box-shadow: inset 0 1px 0 #fff, var(--ruyi-surface-shadow-hover);
+  transform: perspective(900px) translateY(-5px) rotateX(1.2deg);
+}
+
+.metric-card:hover::after {
+  transform: translate(-8px, 8px) scale(1.12);
+}
+
+.metric-card:hover .metric-icon {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--metric-color) 18%, transparent), 0 8px 22px color-mix(in srgb, var(--metric-color) 16%, transparent);
+  transform: translateZ(18px) rotate(-4deg) scale(1.06);
+}
+
+@media (hover: none), (max-width: 680px) {
+  .metric-card:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .metric-value {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metric-card:hover {
+    transform: none;
+  }
+}

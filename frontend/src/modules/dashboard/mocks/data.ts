@@ -1,4 +1,4 @@
-import type { DashboardOverview } from '../types/dashboard'
+import type { DashboardOverview } from '../model/dashboard.types'
 
 export const dashboardOverview: DashboardOverview = {
   updatedAt: '2026-07-15 17:30',

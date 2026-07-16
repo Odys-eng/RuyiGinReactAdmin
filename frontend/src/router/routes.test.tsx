@@ -7,11 +7,11 @@ import { describe, expect, it, vi } from 'vitest'
 import RouteLoading from '../components/RouteLoading'
 import { appRoutes } from './routes'
 
-vi.mock('../components/TrendChart', () => ({
+vi.mock('../modules/dashboard/components/TrendChart', () => ({
   default: () => <div data-testid="mock-chart">趋势图</div>,
 }))
 
-vi.mock('../components/DistributionChart', () => ({
+vi.mock('../modules/dashboard/components/DistributionChart', () => ({
   default: () => <div data-testid="mock-chart">分布图</div>,
 }))
 

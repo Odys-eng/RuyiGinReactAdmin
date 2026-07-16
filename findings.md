@@ -104,3 +104,10 @@
 - 品牌与运行时配置已从启动入口拆出；管理壳品牌文案将在布局拆分时通过配置注入，避免 `layouts -> app` 反向依赖。
 - `import.meta.env.DEV` 必须保留在生产可静态分析的入口分支中；跨模块封装会导致 Rolldown 保留 MSW 动态 chunk。
 - 双视口自动与人工验收未发现视觉回归，首屏同步 JavaScript gzip 从 234.0 KB 轻微增加到 235.3 KB。
+
+## Milestone 2 Dashboard 归档结果
+
+- Dashboard 现在以垂直模块形式内聚 API、模型、Mock、页面、测试、组件与业务样式；路由只消费模块公共出口。
+- Dashboard 业务 CSS 已从全局样式移出并随路由异步加载，gzip 2.45 KB；全局文件不再包含 Dashboard 选择器。
+- 在模块注册完成前，全局 Mock 聚合器需要临时使用受限 `@modules/dashboard/mocks` 次级入口；下一里程碑由 `AdminModule.mockLoader` 取代。
+- 目录迁移后测试从 11 条增加到 12 条，桌面与窄屏布局、滚动和 Canvas 基线保持不变。

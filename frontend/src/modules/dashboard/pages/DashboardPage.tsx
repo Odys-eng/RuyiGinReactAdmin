@@ -1,16 +1,20 @@
 import { ReloadOutlined } from '@ant-design/icons'
 import { Button, Result, Skeleton } from 'antd'
 import { useCallback, useEffect, useState } from 'react'
-import ActivityList from '../../components/ActivityList'
-import LazyChart from '../../components/LazyChart'
-import MetricCard from '../../components/MetricCard'
-import SectionPanel from '../../components/SectionPanel'
-import TodoList from '../../components/TodoList'
-import { getDashboardOverview } from '../../services/dashboard'
-import type { DashboardOverview } from '../../types/dashboard'
+import LazyChart from '../../../components/LazyChart'
+import SectionPanel from '../../../components/SectionPanel'
+import { getDashboardOverview } from '../api/dashboard.api'
+import ActivityList from '../components/ActivityList'
+import MetricCard from '../components/MetricCard'
+import TodoList from '../components/TodoList'
+import type { DashboardOverview } from '../model/dashboard.types'
+import '../styles/dashboard-page.css'
+import '../styles/dashboard-metrics.css'
+import '../styles/dashboard-lists.css'
+import '../styles/dashboard-states.css'
 
-const loadTrendChart = () => import('../../components/TrendChart')
-const loadDistributionChart = () => import('../../components/DistributionChart')
+const loadTrendChart = () => import('../components/TrendChart')
+const loadDistributionChart = () => import('../components/DistributionChart')
 
 function DashboardSkeleton() {
   return (

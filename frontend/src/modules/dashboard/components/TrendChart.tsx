@@ -1,7 +1,7 @@
 import ReactEChartsCore from 'echarts-for-react/esm/core'
 import { azureRuyiTheme, createEchartsTheme } from '@shared/theme'
-import echarts from '../charts/echarts'
-import type { TrendPoint } from '../types/dashboard'
+import echarts from '../../../charts/echarts'
+import type { TrendPoint } from '../model/dashboard.types'
 
 const chartTheme = createEchartsTheme(azureRuyiTheme)
 

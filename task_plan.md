@@ -4,7 +4,7 @@
 完成 `frontend` React 管理首页与 Mock 接口，预留 `backend`，通过构建、测试和响应式视觉检查后在默认浏览器中打开真实页面。
 
 ## Current Phase
-Phase 12
+Phase 13
 
 ## Phases
 
@@ -89,6 +89,15 @@ Phase 12
 - [x] 从同一 preset 派生 Ant Design、CSS variables 和 ECharts theme
 - [x] 拆分 reset 与全局基础样式，接入布局尺寸变量
 - [x] 接入品牌与运行时配置，保持页面视觉与行为
+- [x] 通过全量自动验证与双视口视觉检查
+- [x] 本地提交，不推送
+- **Status:** complete
+
+### Phase 13: Milestone 2 Dashboard 垂直归档
+- [x] 建立 Dashboard 模块公共出口测试
+- [x] 迁移 API、模型、Mock、页面、测试和业务组件
+- [x] 调整全局 Mock 与路由入口，仅从模块公共出口消费
+- [x] 拆分 Dashboard 业务样式与动效
 - [x] 通过全量自动验证与双视口视觉检查
 - [x] 本地提交，不推送
 - **Status:** complete

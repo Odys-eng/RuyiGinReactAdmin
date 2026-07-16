@@ -1,6 +1,6 @@
 import { Checkbox, Tag } from 'antd'
 import { useState } from 'react'
-import type { TodoItem } from '../types/dashboard'
+import type { TodoItem } from '../model/dashboard.types'
 
 const priorityMap = {
   high: { label: '紧急', color: 'red' },

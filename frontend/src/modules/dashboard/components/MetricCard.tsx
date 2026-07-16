@@ -7,7 +7,7 @@ import {
   WarningOutlined,
 } from '@ant-design/icons'
 import type { ReactNode } from 'react'
-import type { DashboardMetric } from '../types/dashboard'
+import type { DashboardMetric } from '../model/dashboard.types'
 
 const metricIcons: Record<string, ReactNode> = {
   visits: <EyeOutlined />,

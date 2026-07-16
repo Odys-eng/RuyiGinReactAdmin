@@ -1,0 +1,16 @@
+.skeleton-card,
+.skeleton-panel {
+  padding: 20px;
+}
+
+.skeleton-panel {
+  min-height: 378px;
+}
+
+.state-panel {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(247, 252, 254, 0.76));
+  border: 1px solid var(--ruyi-surface-glass-border);
+  border-radius: var(--ruyi-border-radius);
+  box-shadow: inset 0 1px 0 var(--ruyi-surface-glass-highlight), var(--ruyi-surface-shadow);
+  backdrop-filter: blur(16px) saturate(118%);
+}

@@ -1,14 +1,14 @@
 import { render, screen } from '@testing-library/react'
 import { HttpResponse, http } from 'msw'
 import { describe, expect, it, vi } from 'vitest'
-import { server } from '../../mocks/server'
+import { server } from '../../../mocks/server'
 import DashboardPage from './DashboardPage'
 
-vi.mock('../../components/TrendChart', () => ({
+vi.mock('../components/TrendChart', () => ({
   default: () => <div data-testid="mock-chart">趋势图</div>,
 }))
 
-vi.mock('../../components/DistributionChart', () => ({
+vi.mock('../components/DistributionChart', () => ({
   default: () => <div data-testid="mock-chart">分布图</div>,
 }))
 

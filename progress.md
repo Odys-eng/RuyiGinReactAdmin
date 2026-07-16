@@ -142,3 +142,14 @@
 - 主题契约 3 条测试与完整 11 条 React 测试通过；生产构建未包含 MSW chunk，首屏同步 JS 为 235.3 KB。
 - Playwright 桌面与窄屏检查全部通过，人工截图确认颜色、间距、Canvas 和单滚动布局无回归。
 - Milestone 1 完成，准备本地提交，不推送。
+
+### Phase 13: Milestone 2 Dashboard 垂直归档
+- **Status:** in_progress
+- 开始将 Dashboard 的 API、模型、Mock、页面、测试和业务组件收拢到 `modules/dashboard`。
+- 本阶段先执行零行为目录迁移，再拆业务样式；通用组件与 HTTP 客户端暂不改变职责。
+- Dashboard API、模型、Mock、页面、测试和五个业务组件已垂直归档到 `modules/dashboard`。
+- 路由通过模块公共出口加载 Dashboard；全局 Mock 暂通过受限 `@modules/dashboard/mocks` 次级入口聚合。
+- Dashboard 样式拆为页面、指标、列表和状态四个文件，全局样式不再包含 Dashboard 业务选择器。
+- TypeScript、oxlint、12 条 React 测试、2 条边界测试、生产构建和双视口 Playwright 验收通过。
+- Dashboard CSS 形成独立异步块 gzip 2.45 KB；首屏同步 JS 为 235.4 KB，人工截图无视觉回归。
+- Milestone 2 完成，准备本地提交，不推送。

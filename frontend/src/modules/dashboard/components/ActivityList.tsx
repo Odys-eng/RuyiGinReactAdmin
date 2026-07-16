@@ -5,7 +5,7 @@ import {
   FileAddOutlined,
 } from '@ant-design/icons'
 import type { ReactNode } from 'react'
-import type { ActivityItem } from '../types/dashboard'
+import type { ActivityItem } from '../model/dashboard.types'
 
 const activityIcons: Record<ActivityItem['type'], ReactNode> = {
   create: <FileAddOutlined />,

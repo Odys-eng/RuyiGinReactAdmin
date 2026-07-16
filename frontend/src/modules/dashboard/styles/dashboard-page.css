@@ -1,0 +1,200 @@
+.dashboard-page {
+  width: min(100%, var(--ruyi-layout-content-max-width, 1680px));
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 24px 28px 18px;
+}
+
+.dashboard-intro {
+  position: relative;
+  display: flex;
+  min-height: 112px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+  padding: 8px 4px 16px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(113, 161, 190, 0.28);
+}
+
+.dashboard-intro::before {
+  position: absolute;
+  top: -120px;
+  right: -20px;
+  width: 360px;
+  height: 260px;
+  content: '';
+  background: radial-gradient(ellipse, rgba(45, 176, 199, 0.13), transparent 68%);
+  pointer-events: none;
+  animation: dashboard-light-drift 9s ease-in-out infinite alternate;
+}
+
+.dashboard-intro::after {
+  position: absolute;
+  right: 132px;
+  bottom: -46px;
+  width: 260px;
+  height: 100px;
+  content: '';
+  opacity: 0.48;
+  background-image: repeating-radial-gradient(ellipse at 50% 100%, transparent 0 12px, #c5d8e6 13px 14px, transparent 15px 26px);
+  pointer-events: none;
+}
+
+.intro-eyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--ruyi-color-brand);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.dashboard-intro h1 {
+  margin: 0 0 7px;
+  background: linear-gradient(100deg, #12354f, #176d9e 68%, #0f8d9d);
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.dashboard-intro p {
+  margin: 0;
+  color: #718096;
+  font-size: 13px;
+}
+
+.dashboard-intro .ant-btn {
+  z-index: 1;
+  flex: 0 0 auto;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.chart-grid,
+.list-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 0.85fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.list-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panel-period {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  color: #66788a;
+  font-size: 11px;
+  background: rgba(226, 242, 249, 0.7);
+  border: 1px solid rgba(109, 177, 208, 0.2);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.count-mark {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  color: var(--ruyi-color-brand);
+  font-size: 12px;
+  font-weight: 650;
+  background: rgba(226, 242, 249, 0.7);
+  border-color: rgba(109, 177, 208, 0.2);
+  border-radius: 50%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.metric-grid > *,
+.chart-grid > *,
+.list-grid > * {
+  animation: dashboard-surface-enter var(--ruyi-motion-duration-slow) both var(--ruyi-motion-easing-standard);
+}
+
+.metric-grid > :nth-child(2),
+.chart-grid > :nth-child(2),
+.list-grid > :nth-child(2) { animation-delay: 60ms; }
+.metric-grid > :nth-child(3) { animation-delay: 120ms; }
+.metric-grid > :nth-child(4) { animation-delay: 180ms; }
+
+.dashboard-footer {
+  padding: 3px 4px 14px;
+  color: #8a97a5;
+  font-size: 10px;
+  text-align: right;
+}
+
+.dashboard-footer span {
+  margin: 0 6px;
+}
+
+@keyframes dashboard-surface-enter {
+  from { opacity: 0; transform: translateY(12px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes dashboard-light-drift {
+  from { transform: translate3d(-18px, -4px, 0) scale(0.96); }
+  to { transform: translate3d(18px, 8px, 0) scale(1.05); }
+}
+
+@media (max-width: 1200px) {
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-page {
+    padding: 22px 20px 16px;
+  }
+}
+
+@media (max-width: 680px) {
+  .dashboard-page {
+    padding: 16px 14px 12px;
+  }
+
+  .dashboard-intro {
+    min-height: 128px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dashboard-intro::after {
+    right: -80px;
+  }
+
+  .dashboard-intro h1 {
+    font-size: 23px;
+  }
+
+  .metric-grid,
+  .list-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-intro::before,
+  .metric-grid > *,
+  .chart-grid > *,
+  .list-grid > * {
+    animation: none !important;
+  }
+}
