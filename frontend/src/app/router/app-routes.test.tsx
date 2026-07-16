@@ -4,22 +4,25 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
-import RouteLoading from '../components/RouteLoading'
+import { mockCurrentUser, PermissionProvider, type CurrentUser } from '@shared/auth'
+import RouteLoading from '../../components/RouteLoading'
 import { appRoutes } from './routes'
 
-vi.mock('../modules/dashboard/components/TrendChart', () => ({
+vi.mock('../../modules/dashboard/components/TrendChart', () => ({
   default: () => <div data-testid="mock-chart">趋势图</div>,
 }))
 
-vi.mock('../modules/dashboard/components/DistributionChart', () => ({
+vi.mock('../../modules/dashboard/components/DistributionChart', () => ({
   default: () => <div data-testid="mock-chart">分布图</div>,
 }))
 
-function renderRouter(initialEntries: string[]) {
+function renderRouter(initialEntries: string[], user: CurrentUser = mockCurrentUser) {
   const router = createMemoryRouter(appRoutes, { initialEntries })
   render(
     <ConfigProvider>
-      <RouterProvider router={router} />
+      <PermissionProvider user={user}>
+        <RouterProvider router={router} />
+      </PermissionProvider>
     </ConfigProvider>,
   )
   return router
@@ -61,5 +64,16 @@ describe('应用路由', () => {
   it('路由加载骨架具有可访问状态', () => {
     render(<RouteLoading />)
     expect(screen.getByLabelText('页面正在加载')).toHaveAttribute('role', 'status')
+  })
+
+  it('权限不足时隐藏菜单并阻止直接访问路由', async () => {
+    renderRouter(['/users'], {
+      ...mockCurrentUser,
+      permissions: ['dashboard:view'],
+    })
+
+    expect(await screen.findByText('无权访问此页面')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /用户管理/ })).not.toBeInTheDocument()
+    expect(screen.getByTitle('首页')).toBeInTheDocument()
   })
 })

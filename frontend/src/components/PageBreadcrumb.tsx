@@ -1,7 +1,7 @@
 import { HomeOutlined } from '@ant-design/icons'
 import { Breadcrumb } from 'antd'
 import { Link, useMatches } from 'react-router-dom'
-import type { AppRouteHandle } from '../router/navigation'
+import type { AppRouteHandle } from '@shared/config'
 
 function PageBreadcrumb() {
   const matches = useMatches()

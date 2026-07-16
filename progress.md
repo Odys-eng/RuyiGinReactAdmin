@@ -153,3 +153,17 @@
 - TypeScript、oxlint、12 条 React 测试、2 条边界测试、生产构建和双视口 Playwright 验收通过。
 - Dashboard CSS 形成独立异步块 gzip 2.45 KB；首屏同步 JS 为 235.4 KB，人工截图无视觉回归。
 - Milestone 2 完成，准备本地提交，不推送。
+
+### Phase 14: Milestone 3 模块注册与权限契约
+- **Status:** in_progress
+- 开始用显式 `AdminModule` 注册表替换旧中央菜单配置与 Dashboard ID 特判。
+- 权限将由共享 Context 注入 Mock 当前用户，菜单、路由和 `PermissionGuard` 共用同一判断函数。
+- 首次完整测试因 setup 导入 `@app/router` 创建 BrowserRouter 而初始化超时；已改为直接导入无该副作用的 module-registry。
+- 路由权限测试发现动态 Mock handlers 会被 afterEach 清空；已缓存并在每个测试后恢复默认模块 handlers。
+- 首次生产构建因静态模块描述包含 mockLoader 而保留 handlers chunk；已改为仅在 DEV 条件展开该属性。
+- `AdminModule`、路由 handle、导航图标键、Mock loader 与权限码契约已建立。
+- 菜单、路由、面包屑和开发 Mock 由显式模块注册表派生；旧 router 目录与中央 handlers 已删除。
+- Mock 当前用户通过 PermissionProvider 注入，权限不足时菜单隐藏且直接访问显示 403。
+- TypeScript、oxlint、17 条 React 测试、2 条边界测试、生产构建和双视口 Playwright 验收通过。
+- 生产构建不包含 handlers/MSW chunk，首屏同步 JS 为 235.9 KB；桌面与窄屏截图无视觉回归。
+- Milestone 3 完成，准备本地提交，不推送。

@@ -4,7 +4,7 @@
 完成 `frontend` React 管理首页与 Mock 接口，预留 `backend`，通过构建、测试和响应式视觉检查后在默认浏览器中打开真实页面。
 
 ## Current Phase
-Phase 13
+Phase 14
 
 ## Phases
 
@@ -102,6 +102,16 @@ Phase 13
 - [x] 本地提交，不推送
 - **Status:** complete
 
+### Phase 14: Milestone 3 模块注册与权限契约
+- [x] 建立 AdminModule、路由 handle、导航与 Mock loader 契约
+- [x] 建立权限 Context、Mock 当前用户、PermissionGuard 与受限路由
+- [x] 由模块注册表生成路由、菜单、标题与开发 Mock
+- [x] 移除旧中央导航配置、按 ID 页面分支与临时 Mock 次级入口
+- [x] 完成注册、权限、路由与 Mock 集成测试
+- [x] 通过全量自动验证与双视口视觉检查
+- [x] 本地提交，不推送
+- **Status:** complete
+
 ## Key Questions
 1. Mock 请求能否保持未来 Gin 接口替换时页面层不变？
 2. 桌面与窄屏下是否都满足固定导航、内容独立滚动和无重叠？
@@ -143,6 +153,9 @@ Phase 13
 | TypeScript 6 将 `baseUrl` 视为即将移除并要求无 baseUrl 的 paths 显式相对 | 1 | 删除 `baseUrl`，将 paths 目标改为 `./src/*` |
 | Vitest 默认收集 scripts 下的 Node 边界测试 | 1 | 将 Vitest include 限定为 `src/**/*.test.{ts,tsx}`，Node 测试独立运行 |
 | DEV 判断封装进 runtimeConfig 后生产构建保留 152.7 KB MSW chunk | 1 | 将 `import.meta.env.DEV` 保留在 main 编译期分支，使 Rolldown 可静态裁剪 Mock |
+| 测试 setup 从 `@app/router` 导入 Mock loader 导致 Vitest 初始化超时 | 1 | 改为导入无 BrowserRouter 创建副作用的 `module-registry` 子模块 |
+| 动态模块 handlers 被 `server.resetHandlers()` 清空 | 1 | 缓存默认模块 handlers，并在每个测试后用 resetHandlers 恢复 |
+| AdminModule 的 mockLoader 使生产构建保留 128.8 KB handlers chunk | 1 | 仅在 `import.meta.env.DEV` 条件展开 mockLoader，让生产模块描述不含 Mock 引用 |
 
 ## Phase 9 Constraints
 - 设计确认前不修改实现代码。

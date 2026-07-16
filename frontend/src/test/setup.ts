@@ -1,9 +1,13 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
+import type { RequestHandler } from 'msw'
 import { afterAll, afterEach, beforeAll, vi } from 'vitest'
+import { loadModuleMockHandlers } from '@app/router/module-registry'
 import { server } from '../mocks/server'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+
+let defaultHandlers: RequestHandler[] = []
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
@@ -19,9 +23,13 @@ Object.defineProperty(window, 'matchMedia', {
   })),
 })
 
-beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
+beforeAll(async () => {
+  defaultHandlers = [...await loadModuleMockHandlers()]
+  server.use(...defaultHandlers)
+  server.listen({ onUnhandledRequest: 'error' })
+})
 afterEach(() => {
   cleanup()
-  server.resetHandlers()
+  server.resetHandlers(...defaultHandlers)
 })
 afterAll(() => server.close())

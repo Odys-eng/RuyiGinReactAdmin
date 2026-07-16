@@ -88,8 +88,7 @@ function validateImport({ sourceRelative, targetRelative, specifier }) {
   }
 
   const publicModuleImport = specifier === `@modules/${targetModule}`
-  const publicMockImport = sourceLayer === 'mocks' && specifier === `@modules/${targetModule}/mocks`
-  if (targetModule && sourceModule !== targetModule && !publicModuleImport && !publicMockImport) {
+  if (targetModule && sourceModule !== targetModule && !publicModuleImport) {
     return `module ${targetModule} must be imported through @modules/${targetModule}`
   }
 

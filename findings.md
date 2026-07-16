@@ -111,3 +111,11 @@
 - Dashboard 业务 CSS 已从全局样式移出并随路由异步加载，gzip 2.45 KB；全局文件不再包含 Dashboard 选择器。
 - 在模块注册完成前，全局 Mock 聚合器需要临时使用受限 `@modules/dashboard/mocks` 次级入口；下一里程碑由 `AdminModule.mockLoader` 取代。
 - 目录迁移后测试从 11 条增加到 12 条，桌面与窄屏布局、滚动和 Canvas 基线保持不变。
+
+## Milestone 3 模块注册结果
+
+- 路由、菜单、面包屑、权限与开发 Mock 已统一由显式 `AdminModule` 注册表驱动，旧中央导航配置和 Dashboard ID 分支已删除。
+- 模块 `mockLoader` 必须仅在 `import.meta.env.DEV` 条件展开；只依赖“生产不调用”不足以让 Rolldown 裁掉 Mock 动态 chunk。
+- 动态加载的测试 handlers 不是 `setupServer` 初始 handlers，必须在 `afterEach` 显式恢复，否则 `resetHandlers` 会清空后续测试的默认 Mock。
+- PermissionProvider 为菜单和受限路由提供同一权限判断，Mock 当前用户保留后续 `user:*` 操作权限契约。
+- 17 条 React 测试和双视口验收通过，生产产物不含 MSW，首屏同步 JavaScript gzip 为 235.9 KB。

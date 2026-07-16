@@ -8,10 +8,14 @@ import {
 import { Avatar, Badge, Input, Tooltip } from 'antd'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { navigationItems } from '../router/navigation'
+import { canAccess, useCurrentUser } from '@shared/auth'
+import type { AdminNavigationItem } from '@shared/config'
+import { NavigationIcon } from '@shared/ui/NavigationIcon'
 
-function AdminLayout() {
+function AdminLayout({ navigationItems }: { navigationItems: readonly AdminNavigationItem[] }) {
   const location = useLocation()
+  const user = useCurrentUser()
+  const visibleNavigationItems = navigationItems.filter((item) => canAccess(user, item.permission))
   const currentItem = navigationItems.find((item) =>
     location.pathname === item.path || location.pathname.startsWith(`${item.path}/`),
   )
@@ -80,14 +84,14 @@ function AdminLayout() {
       <aside className="sidebar" aria-label="主导航">
         <div className="nav-caption">工作台</div>
         <nav className="nav-list">
-          {navigationItems.map((item) => (
+          {visibleNavigationItems.map((item) => (
             <NavLink
               className={({ isActive }) => `nav-item${isActive ? ' is-active' : ''}`}
               key={item.id}
               to={item.path}
               title={item.label}
             >
-              <span className="nav-icon">{item.icon}</span>
+              <span className="nav-icon"><NavigationIcon name={item.icon} /></span>
               <span className="nav-label">{item.label}</span>
             </NavLink>
           ))}
