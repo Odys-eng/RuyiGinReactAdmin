@@ -167,3 +167,15 @@
 - TypeScript、oxlint、17 条 React 测试、2 条边界测试、生产构建和双视口 Playwright 验收通过。
 - 生产构建不包含 handlers/MSW chunk，首屏同步 JS 为 235.9 KB；桌面与窄屏截图无视觉回归。
 - Milestone 3 完成，准备本地提交，不推送。
+
+### Phase 15: Milestone 4 可配置管理壳
+- **Status:** in_progress
+- 开始拆分管理壳组件并将品牌、导航、当前用户和服务状态改为配置/Context 注入。
+- 路由标题同步迁移到 app/router，布局样式与动效迁入同目录 CSS Module。
+- 首次 Playwright 因旧全局类选择器在 CSS Modules 后失效；已改用稳定 `data-layout` 语义标记。
+- 管理壳已拆为 AdminLayout、Header、Sidebar、Content 与 UserMenu，品牌、服务状态和插槽由 AppLayout 注入。
+- 当前用户来自 PermissionContext，路由标题同步已从布局移入 app/router/AppLayout。
+- 全部管理壳结构、响应式与动效已迁入 CSS Module，全局样式无布局选择器。
+- 新增 2 条管理壳集成测试；完整 19 条 React 测试、边界检查、生产构建和双视口 Playwright 通过。
+- 首屏同步 JS 为 236.3 KB；人工截图确认品牌文字恢复白色且桌面/窄屏无视觉回归。
+- Milestone 4 完成，准备本地提交，不推送。

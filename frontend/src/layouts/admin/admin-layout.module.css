@@ -1,0 +1,421 @@
+.adminShell {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 76% 4%, rgba(72, 189, 211, 0.13), transparent 30%),
+    radial-gradient(circle at 18% 88%, rgba(213, 173, 83, 0.08), transparent 28%),
+    #edf4f8;
+}
+
+.topbar {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: center;
+  height: var(--ruyi-layout-header-height, 64px);
+  color: #ffffff;
+  background: linear-gradient(108deg, rgba(7, 39, 67, 0.97), rgba(10, 73, 112, 0.94) 58%, rgba(9, 55, 87, 0.97));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 8px 32px rgba(4, 31, 54, 0.18);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+
+.topbar::after {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  content: '';
+  background: linear-gradient(90deg, transparent 8%, rgba(104, 216, 231, 0.72), rgba(220, 185, 101, 0.48), transparent 90%);
+}
+
+.brand {
+  display: flex;
+  flex: 0 0 var(--ruyi-layout-sidebar-width, 224px);
+  align-items: center;
+  gap: 11px;
+  height: var(--ruyi-layout-header-height, 64px);
+  padding: 0 18px;
+  color: #ffffff;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: #ffffff;
+}
+
+.brandSeal {
+  position: relative;
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: #ffffff;
+  font-family: STKaiti, KaiTi, serif;
+  font-size: 22px;
+  line-height: 1;
+  background: linear-gradient(145deg, #d05a55, #9f302f);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 7px 18px rgba(87, 16, 18, 0.28);
+  transform: rotate(-2deg);
+}
+
+.brandCopy,
+.userCopy,
+.sidebarStatus > span:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.brandCopy strong {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 22px;
+}
+
+.brandCopy small {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 9px;
+  line-height: 13px;
+}
+
+.topbarTools {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: var(--ruyi-layout-header-height, 64px);
+  padding: 0 18px;
+}
+
+.topbarSearch {
+  width: min(300px, 30vw);
+  margin-right: 8px;
+  background: rgba(229, 247, 255, 0.09);
+  border-color: rgba(178, 224, 241, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  transition: width 220ms ease, background-color 220ms ease, border-color 220ms ease;
+}
+
+.topbarSearch:focus-within {
+  width: min(330px, 32vw);
+  background: rgba(229, 247, 255, 0.14);
+  border-color: rgba(109, 213, 232, 0.56);
+}
+
+.topbarSearch :global(input),
+.topbarSearch :global(.ant-input-prefix),
+.topbarSearch :global(.ant-input-clear-icon) {
+  color: #ffffff;
+  background: transparent;
+}
+
+.topbarSearch :global(input::placeholder) {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.iconButton {
+  display: grid;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 17px;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.iconButton,
+.userMenu,
+.navItem {
+  transition: color var(--ruyi-motion-duration-fast) ease, background-color var(--ruyi-motion-duration-fast) ease, transform var(--ruyi-motion-duration-fast) ease, box-shadow var(--ruyi-motion-duration-fast) ease;
+}
+
+.iconButton:hover,
+.userMenu:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.iconButton:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px rgba(184, 229, 242, 0.14);
+}
+
+.userMenu {
+  display: flex;
+  min-width: 154px;
+  height: 46px;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 8px;
+  color: #ffffff;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.userMenu :global(.ant-avatar) {
+  color: #0b3d66;
+  background: #dceaf4;
+}
+
+.userCopy {
+  flex: 1;
+}
+
+.userCopy strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.userCopy small {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.userArrow {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 15;
+  inset: var(--ruyi-layout-header-height, 64px) auto 0 0;
+  display: flex;
+  width: var(--ruyi-layout-sidebar-width, 224px);
+  flex-direction: column;
+  color: #c8d6e3;
+  background:
+    linear-gradient(180deg, rgba(14, 51, 77, 0.96), rgba(8, 37, 59, 0.985)),
+    #0b2f4a;
+  border-right: 1px solid rgba(120, 191, 218, 0.16);
+  box-shadow: 12px 0 38px rgba(9, 42, 65, 0.1);
+  overflow: hidden;
+}
+
+.sidebar::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background-image:
+    linear-gradient(rgba(125, 197, 220, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 197, 220, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+  pointer-events: none;
+}
+
+.navCaption {
+  height: 47px;
+  padding: 22px 20px 8px;
+  color: #7290a9;
+  font-size: 11px;
+}
+
+.navList {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 10px;
+}
+
+.navItem {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 46px;
+  align-items: center;
+  gap: 13px;
+  padding: 0 14px;
+  color: #b9c9d6;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.navItem:hover {
+  color: #ffffff;
+  background: rgba(111, 197, 221, 0.09);
+  transform: translateX(2px);
+}
+
+.navItem.active {
+  color: #ffffff;
+  background: linear-gradient(105deg, rgba(27, 123, 177, 0.9), rgba(27, 155, 176, 0.68));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 26px rgba(2, 24, 42, 0.24);
+}
+
+.navItem.active::before {
+  position: absolute;
+  top: 11px;
+  left: -10px;
+  width: 3px;
+  height: 24px;
+  content: '';
+  background: linear-gradient(#f1d797, #d5ad53);
+  box-shadow: 0 0 14px rgba(229, 189, 99, 0.58);
+}
+
+.navIcon {
+  display: grid;
+  flex: 0 0 20px;
+  width: 20px;
+  place-items: center;
+  font-size: 17px;
+}
+
+.navLabel {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebarStatus {
+  position: relative;
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  gap: 10px;
+  margin: auto 12px 16px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+}
+
+.statusLight {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  background: #35bd8d;
+  border-radius: 50%;
+  animation: status-pulse 2.8s ease-out infinite;
+}
+
+.sidebarStatus strong {
+  color: #dce7ef;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.sidebarStatus small {
+  color: #7290a9;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+.appMain {
+  position: fixed;
+  inset: var(--ruyi-layout-header-height, 64px) 0 0 var(--ruyi-layout-sidebar-width, 224px);
+  isolation: isolate;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    linear-gradient(rgba(30, 104, 145, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 104, 145, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 88% 0%, rgba(65, 184, 205, 0.15), transparent 34%),
+    linear-gradient(145deg, #f2f7fa, #eaf2f6 65%, #edf5f6);
+  background-size: 36px 36px, 36px 36px, auto, auto;
+}
+
+@keyframes status-pulse {
+  0%, 45% { box-shadow: 0 0 0 4px rgba(53, 189, 141, 0.12); }
+  70% { box-shadow: 0 0 0 9px rgba(53, 189, 141, 0); }
+  100% { box-shadow: 0 0 0 4px rgba(53, 189, 141, 0.12); }
+}
+
+@media (max-width: 900px) {
+  .brand {
+    flex-basis: var(--ruyi-layout-sidebar-collapsed-width, 76px);
+    justify-content: center;
+    padding: 0;
+  }
+
+  .brandCopy,
+  .navCaption,
+  .navLabel,
+  .sidebarStatus > span:last-child {
+    display: none;
+  }
+
+  .sidebar {
+    width: var(--ruyi-layout-sidebar-collapsed-width, 76px);
+  }
+
+  .navList {
+    padding: 14px 10px;
+  }
+
+  .navItem {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .navItem.active::before {
+    left: -10px;
+  }
+
+  .sidebarStatus {
+    justify-content: center;
+    min-height: 48px;
+    padding: 8px;
+  }
+
+  .appMain {
+    left: var(--ruyi-layout-sidebar-collapsed-width, 76px);
+  }
+}
+
+@media (max-width: 680px) {
+  .topbarTools {
+    padding: 0 10px;
+  }
+
+  .topbarSearch,
+  .userCopy,
+  .userArrow {
+    display: none;
+  }
+
+  .userMenu {
+    min-width: 40px;
+    width: 40px;
+    padding: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statusLight {
+    animation: none !important;
+  }
+
+  .iconButton:hover,
+  .navItem:hover {
+    transform: none;
+  }
+}

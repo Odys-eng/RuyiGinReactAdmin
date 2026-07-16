@@ -30,9 +30,9 @@ try {
 
     const result = await page.evaluate((expectedSidebarWidth) => {
       const body = document.body
-      const topbar = document.querySelector('.topbar')
-      const sidebar = document.querySelector('.sidebar')
-      const main = document.querySelector('.app-main')
+      const topbar = document.querySelector('[data-layout="admin-header"]')
+      const sidebar = document.querySelector('[data-layout="admin-sidebar"]')
+      const main = document.querySelector('[data-layout="admin-content"]')
       const cards = [...document.querySelectorAll('.metric-card, .section-panel')]
       const canvases = [...document.querySelectorAll('canvas')]
 

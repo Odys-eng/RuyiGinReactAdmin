@@ -4,7 +4,7 @@
 完成 `frontend` React 管理首页与 Mock 接口，预留 `backend`，通过构建、测试和响应式视觉检查后在默认浏览器中打开真实页面。
 
 ## Current Phase
-Phase 14
+Phase 15
 
 ## Phases
 
@@ -112,6 +112,15 @@ Phase 14
 - [x] 本地提交，不推送
 - **Status:** complete
 
+### Phase 15: Milestone 4 可配置管理壳
+- [x] 拆分 AdminLayout、AdminHeader、AdminSidebar、AdminContent 与 UserMenu
+- [x] 通过 AppLayout 注入品牌、导航、用户和服务状态配置
+- [x] 将路由标题同步移入 app/router
+- [x] 将布局结构、响应式与动效迁入 CSS Module
+- [x] 增加管理壳集成测试并通过全量验证
+- [x] 完成双视口视觉检查与本地提交
+- **Status:** complete
+
 ## Key Questions
 1. Mock 请求能否保持未来 Gin 接口替换时页面层不变？
 2. 桌面与窄屏下是否都满足固定导航、内容独立滚动和无重叠？
@@ -156,6 +165,7 @@ Phase 14
 | 测试 setup 从 `@app/router` 导入 Mock loader 导致 Vitest 初始化超时 | 1 | 改为导入无 BrowserRouter 创建副作用的 `module-registry` 子模块 |
 | 动态模块 handlers 被 `server.resetHandlers()` 清空 | 1 | 缓存默认模块 handlers，并在每个测试后用 resetHandlers 恢复 |
 | AdminModule 的 mockLoader 使生产构建保留 128.8 KB handlers chunk | 1 | 仅在 `import.meta.env.DEV` 条件展开 mockLoader，让生产模块描述不含 Mock 引用 |
+| CSS Modules 后 Playwright 旧全局布局选择器失效 | 1 | 增加稳定 `data-layout` 语义标记，验收脚本不再依赖样式类名 |
 
 ## Phase 9 Constraints
 - 设计确认前不修改实现代码。

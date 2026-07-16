@@ -119,3 +119,12 @@
 - 动态加载的测试 handlers 不是 `setupServer` 初始 handlers，必须在 `afterEach` 显式恢复，否则 `resetHandlers` 会清空后续测试的默认 Mock。
 - PermissionProvider 为菜单和受限路由提供同一权限判断，Mock 当前用户保留后续 `user:*` 操作权限契约。
 - 17 条 React 测试和双视口验收通过，生产产物不含 MSW，首屏同步 JavaScript gzip 为 235.9 KB。
+
+## Milestone 4 管理壳拆分结果
+
+- 管理壳现在由五个职责组件组成，品牌、导航、当前用户、顶栏操作和侧栏底部均可注入或通过 Context 提供。
+- `AppLayout` 负责路由标题同步和应用配置到布局 props 的适配，避免布局反向引用 app 配置。
+- 布局 CSS 与动效已完全迁入同目录 CSS Module；全局样式不再包含 header/sidebar/content 选择器。
+- 浏览器结构验收应使用稳定 `data-layout` 属性，不能依赖 CSS Module 生成类名。
+- 品牌链接显式使用白色，修复了此前被 Ant Design 链接主色覆盖的视觉问题。
+- 19 条 React 测试、双视口验收和 350 KB 预算通过，首屏同步 JavaScript gzip 为 236.3 KB。

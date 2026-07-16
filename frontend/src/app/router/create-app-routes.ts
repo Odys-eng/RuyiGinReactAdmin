@@ -1,8 +1,10 @@
 import { createElement } from 'react'
 import { Navigate, type RouteObject } from 'react-router-dom'
-import AdminLayout from '@layouts/AdminLayout'
+import { brandConfig } from '@app/config/brand.config'
+import { runtimeConfig } from '@app/config/runtime.config'
 import type { AdminModule, AppRouteHandle } from '@shared/config'
 import RouteErrorPage from '../../pages/system/RouteErrorPage'
+import { AppLayout } from './AppLayout'
 import { createNavigationItems } from './module-registry'
 import { NotFoundRoute } from './NotFoundRoute'
 import { PermissionRoute } from './PermissionRoute'
@@ -30,7 +32,16 @@ export function createAppRoutes(modules: readonly AdminModule[]): RouteObject[] 
     {
       id: 'root',
       path: '/',
-      element: createElement(AdminLayout, { navigationItems }),
+      element: createElement(AppLayout, {
+        brand: brandConfig,
+        navigationItems,
+        sidebarStatus: {
+          title: '服务运行正常',
+          detail: import.meta.env.DEV && runtimeConfig.enableMock
+            ? 'Mock API 已连接'
+            : 'API 服务已连接',
+        },
+      }),
       errorElement: createElement(RouteErrorPage),
       children: [
         { index: true, element: createElement(Navigate, { to: '/dashboard', replace: true }) },
